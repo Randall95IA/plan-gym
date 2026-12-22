@@ -304,7 +304,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1px;marg
 const GYM='var(--gym)',KB='var(--kb)',CAR='var(--cardio)',RST='var(--rest)';
 // [nombre, series, indicación, id animación 3D]
 const DAYS=[
- {d:'Día 1',t:'Superior',c:GYM,m:'Máquinas + remate kettlebell · ~75 min',
+ {d:'Día 1',t:'Superior',c:GYM,m:'Máquinas + remate kettlebell · ~80 min',
   n:'<b>Orden:</b> calentamiento → máquinas → kettlebell. <b>Descanso:</b> 1 min entre series. <b>Pesa:</b> 12 kg (16 kg en el high pull si vas bien).',
   b:[['w','Calentamiento',[['Halo','2 × 6 c/lado','Moviliza hombros antes de cargar.','halo']]],
      ['g','Máquinas',[['Press de pecho en máquina','4 × 8–10','Bajada controlada en 2 s, sin rebotar.','pressPecho'],
@@ -315,7 +315,8 @@ const DAYS=[
                       ['Press + extensión de tríceps','3 × 8','Sube la pesa, bájala detrás de la nuca y vuelve a subir.','pressTriceps'],
                       ['High pull (jalón alto)','3 × 10','Codos altos y abiertos; la pesa sube hasta la barbilla.','highPull'],
                       ['Curl + pullover','3 × 8–10','Curl al pecho y luego lleva la pesa detrás de la cabeza.','curlPullover'],
-                      ['Curl invertido + remo al mentón','3 × 8–10','Agarre por encima; alterna curl y remo con codos altos.','curlInvRemo']]],
+                      ['Curl invertido + remo al mentón','3 × 8–10','Agarre por encima; alterna curl y remo con codos altos.','curlInvRemo'],
+                      ['Uppercuts con kettlebell','3 × 10 c/lado','Gira la cadera y sube la pesa en diagonal, de la cadera al hombro contrario.','uppercut']]],
      ['c','Calistenia',[['Flexiones sobre la kettlebell','2 × 8–10','Las dos manos sobre el asa, codos pegados al cuerpo; baja el pecho hasta la pesa.','kbPushup']]]]},
  {d:'Día 2',t:'Inferior',c:GYM,m:'Máquinas + remate kettlebell · ~70 min',
   n:'<b>Orden:</b> calentamiento → máquinas → kettlebell. <b>Descanso:</b> 1 min. <b>Pesa:</b> 16 kg (12 kg en la zancada si cuesta). Prensa en tu rango de 60–70 kg.',
@@ -348,7 +349,7 @@ const DAYS=[
      ['i','Bloque C · Isométricos',[['Flexión aguantando abajo','4 × 20–30 s','Pecho a un puño del piso, sin dejar caer la cadera. Con mochila cuando sea fácil.','pushHold',25],
                       ['Zancada isométrica','4 × 20–30 s c/pierna','Adelanta una pierna, baja y aguanta con el pecho levantado.','splitHold',25],
                       ['Empuje contra la pared','5 × 5 s','Empuja la pared con toda tu fuerza, lo más rápido posible.','doorPush',5]]],
-     ['c','Core',[['Hollow hold + flutter kicks','3 × 30 s','Espalda baja pegada al piso; patadas cortas.','hollow',30]]]]},
+     ['c','Core',[['Hollow hold + flutter kicks','3 × 30 s','Pesa arriba con los brazos rectos, espalda baja pegada al piso y patadas cortas.','hollow',30]]]]},
  {d:'Día 4',t:'Cardio',c:CAR,cardio:1,m:'2 rondas: core + 6 máquinas × 4 min · ~62 min',
   n:'<b>Ronda:</b> plancha 1 min → remo → bici estática → airbike → caminadora → escaladora → elíptica (4 min cada una, 1 min de descanso entre máquinas). <b>Haz 2 rondas.</b> Ritmo en el que puedas hablar con frases cortas. El temporizador guía las 2 rondas y la figura cambia sola.',
   b:[['c','Core (inicio de cada ronda)',[['Plancha','1 min','Antebrazos en el piso y cuerpo recto.','plancha',60]]],
@@ -371,16 +372,16 @@ const DAYS=[
                       ['Push press','3 × 8','Impulso con piernas y empuje arriba.','pushPress']]],
      ['k','Bloque B · Potencia',[['Snatch con kettlebell','3 × 6 c/lado','De entre las piernas a arriba de la cabeza en un solo movimiento.','snatch'],
                       ['Marcha con pesa arriba','3 × 10 c/lado','Pesa arriba; sube rodillas sin balancearte.','march']]],
-     ['i','Isométricos',[['Hollow hold + flutter kicks','3 × 30 s','Espalda baja pegada al piso.','hollow',30]]]]},
+     ['i','Isométricos',[['Hollow hold + flutter kicks','3 × 30 s','Pesa arriba con los brazos rectos y espalda baja pegada al piso.','hollow',30]]]]},
  {d:'Día 6',t:'Descanso',c:RST,rest:1,m:'Recuperación',n:'Caminata suave o movilidad. Nada de pesas. Al día siguiente vuelve a empezar el ciclo.',b:[]}
 ];
 /* gasto aprox. = MET × 3,5 × peso(kg) / 200 × minutos  (rango bajo–alto de intensidad) */
-const KCAL=[{min:75,met:[4.5,6]},{min:70,met:[4.5,6]},{min:55,met:[6,8]},{min:62,met:[6.5,8.5]},{min:60,met:[5,7]},{min:0,met:[0,0]}];
+const KCAL=[{min:80,met:[4.5,6]},{min:70,met:[4.5,6]},{min:55,met:[6,8]},{min:62,met:[6.5,8.5]},{min:60,met:[5,7]},{min:0,met:[0,0]}];
 function kcalRange(i){const w=+(S.peso||82),k=KCAL[i];if(!k||!k.min)return null;const f=m=>Math.round(m*3.5*w/200*k.min/10)*10;return [f(k.met[0]),f(k.met[1])]}
 const HOW={
  halo:['Pesa boca abajo frente al pecho, tomada de los cuernos. Súbela por encima de un hombro, pásala detrás de la nuca con los dos codos al techo y regresa por el otro hombro. Una vuelta a cada lado.','cabeza quieta mirando al frente y abdomen apretado; si arqueas la espalda, usa menos peso.'],
  pressPecho:['Espalda pegada al respaldo, manijas a la altura del pecho. Empuja hasta casi estirar y vuelve en 2 s.','no despegues los hombros del respaldo ni bloquees los codos.'],
- jalon:['Siéntate mirando a la máquina con las rodillas bajo los rodillos. Toma las manijas arriba y bájalas hasta los hombros llevando los codos a las costillas.','piensa en "codos abajo" y junta las escápulas; no te balancees atrás.'],
+ jalon:['Siéntate mirando a la máquina con las rodillas bajo los rodillos. Toma las manijas arriba y bájalas hasta los hombros: los codos bajan por los lados hasta las costillas.','piensa en "codos abajo" y junta las escápulas; no te balancees atrás.'],
  squeezePress:['De pie, sujeta la pesa por los lados de la bola apretándola con las palmas frente al pecho. Empújala al frente hasta estirar los brazos y regresa.','aprieta fuerte todo el tiempo: eso es lo que trabaja el pecho.'],
  remo:['Pecho apoyado en el cojín y brazos estirados. Jala las manijas hacia el abdomen.','junta las escápulas al final y no te despegues del apoyo.'],
  pushPress:['Pesa en el pecho. Flexiona un poco las rodillas y sube empujando con piernas y brazos a la vez.','el impulso sale de las piernas; termina con el brazo junto a la oreja.'],
@@ -423,7 +424,7 @@ const HOW={
  sumo:['Pies bastante más abiertos que los hombros y puntas hacia afuera. Con la pesa colgando entre las piernas, baja recto y sube apretando glúteos.','rodillas hacia afuera, en la línea de los pies; espalda recta.'],
  snatch:['Pesa entre las piernas con una mano. Con un golpe de cadera súbela pegada al cuerpo y, cerca de la cara, mete la mano para que la pesa quede arriba con el brazo estirado.','la pesa rueda sobre la muñeca, no la golpea; baja controlado igual que un swing.'],
  plancha:['Antebrazos en el piso bajo los hombros y cuerpo recto de cabeza a talones.','aprieta glúteos y abdomen; no hundas la cadera.'],
- hollow:['Boca arriba, despega hombros y piernas del piso y patea corto arriba y abajo.','la espalda baja siempre pegada al piso.'],
+ hollow:['Boca arriba, sostén la pesa sobre el pecho con los brazos rectos. Despega hombros y piernas del piso y patea corto arriba y abajo.','la espalda baja siempre pegada al piso; si se despega, sube un poco más las piernas.'],
  rower:['Empuja primero con las piernas, luego lleva la espalda atrás y al final jala con los brazos.','al volver hazlo al revés: brazos, espalda y luego piernas.'],
  bike:['Ajusta el sillín para que la rodilla quede apenas doblada abajo. Pedalea a un ritmo constante.','espalda recta y hombros relajados.'],
  airbike:['Pedalea y al mismo tiempo empuja y jala las manijas con los brazos.','más fuerza = más resistencia; mantén un ritmo que puedas sostener.'],
@@ -1381,7 +1382,7 @@ function buildProps(cfg){
   stackTower(0,1.05,2.1,.44);tube(V(-.24,2.1,1.05),V(-.24,1.62,.9),.045);tube(V(.24,2.1,1.05),V(.24,1.62,.9),.045);
   const pv=add(mesh(new THREE.CylinderGeometry(.06,.06,.5,18),M.steel));pv.rotation.z=Math.PI/2;pv.position.set(0,1.55,.9);
   const LV=.83,arm=[-1,1].map(sd=>{const g=add(new THREE.Group());g.position.set(sd*.12,1.55,.9);
-   const end=V(sd*.16,0,-LV),bm=mesh(new THREE.CylinderGeometry(.03,.03,1,14),M.yellow);between(bm,V(0,0,0),end);g.add(bm);
+   const end=V(sd*.25,0,-LV),bm=mesh(new THREE.CylinderGeometry(.03,.03,1,14),M.yellow);between(bm,V(0,0,0),end);g.add(bm);
    const gr=mesh(new THREE.CylinderGeometry(.022,.022,.16,14),M.pad);gr.rotation.z=Math.PI/2;gr.position.copy(end);g.add(gr);return g});
   dyn.anim=(tt,p)=>{const th=p._lev||0;arm.forEach(g=>g.rotation.x=th)};
  }
@@ -1515,12 +1516,12 @@ function buildProps(cfg){
   const shaft=dynTube(.0145,M.steel),sleeve=dynTube(.025,M.steel),collar=dynTube(.037,M.steel);
   const pg=add(new THREE.Group()),gm=new THREE.MeshPhysicalMaterial({color:0x0b4d26,roughness:.6,envMapIntensity:.5});
   const d1=mesh(new THREE.CylinderGeometry(.15,.15,.045,40),gm),d2=mesh(new THREE.CylinderGeometry(.095,.095,.049,32),M.plateM),d3=mesh(new THREE.CylinderGeometry(.05,.05,.06,24),M.steel);pg.add(d1,d2,d3);
-  const vg=hm==='V'?[dynTube(.014,M.pad),dynTube(.014,M.pad)]:null,LEN=2.24,UP=V(0,1,0);
+  const vg=hm==='V'?[dynTube(.014,M.pad),dynTube(.014,M.pad)]:null,LEN=hm==='V'?2.24:hm==='L'?2.10:2.06,S0=LEN-.455,UP=V(0,1,0);
   dyn.anim=()=>{const pl=n=>W(arms()[n].hand);let G=hm==='L'?pl('L'):pl('L').add(pl('R')).multiplyScalar(.5);
    if(hm==='V')G.y+=.05;
    const d=G.clone().sub(A).normalize();dyn.gax.copy(d);const at=l=>A.clone().addScaledVector(d,l);
-   between(cup,A,at(.24));between(shaft,A,at(1.79));between(collar,at(1.765),at(1.79));between(sleeve,at(1.785),at(LEN));
-   pg.position.copy(at(hm==='V'?2.1:1.815));pg.quaternion.setFromUnitVectors(UP,d);
+   between(cup,A,at(.24));between(shaft,A,at(S0+.005));between(collar,at(S0-.02),at(S0+.005));between(sleeve,at(S0),at(LEN));
+   pg.position.copy(at(hm==='V'?2.1:S0+.03));pg.quaternion.setFromUnitVectors(UP,d);
    if(vg)['L','R'].forEach((n,i)=>{const h=pl(n),o=d.clone().multiplyScalar(.07);between(vg[i],h.clone().sub(o),h.clone().add(o))})};
  }
  if(t==='door'){block(2.2,2.3,.12,0,1.15,.62,M.stack,.02);block(2.2,.1,.03,0,.05,.55,M.mach,.01);block(1.6,.02,.6,0,.01,.62,M.mach,.01)}
@@ -1797,6 +1798,20 @@ const PUSHZ=PZ+1.398*Math.cos(17*D2R)-.03;
 function pushPose(u,hw){ // 0 brazos rectos · 1 pecho a un puño del piso
  const p=prone(17-13.6*u,.09),x=hw||.27;return {...p,nk:-14-6*u,wrL:[x,.062,PUSHZ],wrR:[-x,.062,PUSHZ],flL:FLAT(.12),flR:FLAT(-.12),poL:[.72,-.62,-.55],poR:[-.72,-.62,-.55]}}
 const EJ={
+ // jalón: codos abiertos hacia los lados, bajan a las costillas; el pecho sube y los hombros bajan
+ jalon:{mach:'latm',fixed:[0,.57,0],camYaw:200,mus:'Dorsales, redondo mayor, romboides y bíceps',T:3.6,gen:t=>{
+  const u=repT(t,1.1,.35,1.7),th=(8-41*u)*D2R,LV=.83,hy=1.55+LV*Math.sin(th),hz=.9-LV*Math.cos(th),v=c01(u*2),w=c01(u*2-1),po=mixA(mixA([1,.30,.45],[1,-.30,.30],v),[.62,-1,-.38],w);
+  return {h:92,k:92,ha:6,sp:3-14*u,nk:-5+11*u,shU:.045*(1-u),ikWL:[.37,hy,hz],ikWR:[-.37,hy,hz],poL:po,poR:[-po[0],po[1],po[2]],_lev:th}}},
+ // press landmine: de la zancada baja a cuerpo y brazo en una sola línea
+ lmPress:{mach:'lm',lm:{a:[.12,.06,1.46],hands:'L'},fixed:[0,.78,-.5],camYaw:-48,camEl:14,mus:'Hombro, pecho, core, glúteos y cuádriceps',T:4,gen:t=>{
+  const u=t<.4?0:t<1.3?sst((t-.4)/.9):t<1.8?1:t<3.5?1-sst((t-1.8)/1.7):0,y=1.165+.54*u+.05*Math.sin(Math.PI*u),x=.215-.02*u;
+  return {ry:-.075+.095*u,rz:-.06+.16*u,ftR:[-.11,.075,-.16],ftL:[.12,.155,-1],fwL:56,sp:11+27*u,tw:13-31*u,nk:-10-14*u,hd:-4+12*u,
+   ikWL:[x,y,lmZ(LMP,x,y,2.06)],poL:[.16+.2*u,-1,.05-.25*u],sR:34-62*u,aR:9+6*u,eR:82-4*u}}},
+ uppercut:{kb:1,horn:1,T:2.8,mus:'Hombros, oblicuos y core',gen:t=>{
+  // de la cadera de un lado al hombro contrario, girando cadera y tronco; luego al otro lado
+  const h=t/1.4,sd=h<1?1:-1,q=h%1,tm=[0,.12,.52,.68,1],u=q<.12?0:q<.52?sst((q-.12)/.40):q<.66?1:1,back=q<.66?0:sst((q-.66)/.34);
+  const lo=[-.19*sd,.055,.245],hi=[.11*sd,.555,.345],nx=[.19*sd,.055,.245],H=back>0?mixA(hi,nx,back):mixA(lo,hi,u),a=back>0?1:-1+2*u,dn=back>0?back:1-u;
+  return {ik2:[H[0],H[1],H[2]+.05*Math.sin(Math.PI*(back>0?back:u))],poL:[.5,-1,-.25],poR:[-.5,-1,-.25],yaw:12*sd*a,tw:22*sd*a,hd:-14*sd*a,h:12*dn,k:24*dn,sp:5*dn,ha:14,kb:'both'}}},
  swing:{kb:1,kbPhys:'arm',T:1.75,mus:'Glúteos, femorales, core y hombros',gen:t=>{
   const tm=[0,.17,.38,.80,1.08,1.40,1.75],H=kfp(tm,[1,.70,.10,0,.10,.72,1],t),o=hinge(H),a=kfp(tm,[-36,-6,40,88,58,2,-36],t);
   return {...o,ik2:armLine(o.sp,a,.565),poL:[.9,-.4,-.5],poR:[-.9,-.4,-.5],ha:15,kb:'both'}}},
@@ -1861,8 +1876,8 @@ const EJ={
 ARM.S=[[0,.74,.47],0,[0,1,.10],[-.20,.66,.27],[.20,.66,.27],.02]; // empuje adelante y arriba
 Object.assign(ANIM,EJ);
 // duración de cada tramo (s) en los de posturas, y cuánto se alargan los continuos
-const DUR={pressPecho:[.35,1.0,.35,1.6],remo:[.35,.9,.5,1.6],prensa:[.3,1.1,.3,1.7],curlFemoral:[.35,1.0,.5,1.7],extension:[.35,1.0,.7,1.7],gluteMach:[.35,.9,.5,1.4],abMach:[.4,1.1,.4,1.6],abBenchKb:[.4,1.2,.5,1.5],pantorrilla:[.45,.7,.6,1.1],sumo:[.4,1.4,.2,1.0],goblet:[1.4,1.2,1.1,.4],squeezePress:[.3,1.1,.4,1.3],highPull:[.55,.3,.95],curlInvRemo:[.8,.3,1.0,.25,.8,.3,1.0],uppercut:[.6,.6,.6,.6],graveDigger:[.75,.25,.75,.75,.25,.75],hollow:[.55,.55]},
- SLOW={jalon:1.6,woodChop:1.45,lmPress:1.3,lmRow:1.35,lmTwist:1.25,stairs:1.15};
+const DUR={pressPecho:[.35,1.0,.35,1.6],remo:[.35,.9,.5,1.6],prensa:[.3,1.1,.3,1.7],curlFemoral:[.35,1.0,.5,1.7],extension:[.35,1.0,.7,1.7],gluteMach:[.35,.9,.5,1.4],abMach:[.4,1.1,.4,1.6],abBenchKb:[.4,1.2,.5,1.5],pantorrilla:[.45,.7,.6,1.1],sumo:[.4,1.4,.2,1.0],goblet:[1.4,1.2,1.1,.4],squeezePress:[.3,1.1,.4,1.3],highPull:[.55,.3,.95],curlInvRemo:[.8,.3,1.0,.25,.8,.3,1.0],graveDigger:[.75,.25,.75,.75,.25,.75],hollow:[.55,.55]},
+ SLOW={woodChop:1.45,lmRow:1.35,lmTwist:1.25,stairs:1.15};
 for(const k in DUR)if(ANIM[k]&&ANIM[k].f&&ANIM[k].f.length===DUR[k].length)ANIM[k].f.forEach((f,i)=>f.d=DUR[k][i]);else console.warn('tiempos',k);
 for(const k in SLOW){const c=ANIM[k],g=c.gen,m=SLOW[k];c.T*=m;c.gen=t=>g(t/m)}
 

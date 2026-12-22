@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin internet. Cambia VERSION cuando subas una versión nueva.
-const VERSION='plan-gym-v10';
+const VERSION='plan-gym-v11';
 const FILES=["./", "index.html", "manifest.webmanifest", "lib/three.min.js", "lib/atleta.js", "fonts/fonts.css", "fonts/barlow-condensed-latin-800-normal.woff2", "fonts/barlow-condensed-latin-800-italic.woff2", "fonts/inter-latin-500-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/inter-latin-400-normal.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
