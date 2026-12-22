@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plan Randy · Gimnasio + Kettlebell</title>
+<title>Plan Gym</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0d10">
@@ -50,6 +50,15 @@ h1 span{color:var(--kb)}
 .pane{display:none}.pane.on{display:block}
 .stage{top:52px!important}
 @media (min-width:900px){.stage{top:66px!important}}
+.fd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.frow{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:var(--mut)}.frow b{font:800 26px var(--hd);color:var(--tx)}
+.fbar{height:8px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:3px}.fbar i{display:block;height:100%;width:0;background:#ff9f43;transition:width .3s}.fbar.p i{background:var(--gym)}
+.fit{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}#fList{margin-top:12px}.fit .grow{font-size:14px;overflow-wrap:anywhere}.fit small{display:block;color:var(--mut);font-size:12px}
+.fit button{min-width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:700 16px var(--hd);cursor:pointer}.fit .q{min-width:26px;text-align:center;font:700 16px var(--hd)}.fit .add{background:var(--kb);border-color:var(--kb);color:#1d1600}
+.fbtns{display:flex;gap:8px;margin-top:10px}.fbtns button{flex:1;min-height:44px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:700 15px var(--hd);letter-spacing:.5px;cursor:pointer}.fbtns button.pri{background:var(--kb);border-color:var(--kb);color:#1d1600}.fbtns button:disabled{opacity:.5}
+.fin{width:100%;min-width:0;margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:16px Inter,system-ui,sans-serif}.fbtns .fin{margin-top:0;flex:1}
+.fman{margin-top:12px;font-size:14px;color:var(--mut)}.fman summary{cursor:pointer;padding:6px 0}#fPhoto{margin-top:10px;background:var(--card2);border-radius:12px;padding:10px;font-size:13px;color:#c3cad2}#fPhoto img{display:block;max-width:100%;max-height:200px;border-radius:9px;margin:0 auto 8px}.fmsg{margin-top:8px}
+.bk{display:flex;gap:8px;margin-top:10px}.bk button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:700 15px var(--hd);letter-spacing:.5px;cursor:pointer}
 .kc{font:700 13px var(--hd);letter-spacing:.5px;color:#ff9f43;margin-top:3px}.kbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:12.5px;color:var(--mut)}.kbox input{width:64px;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:5px 7px;font:700 15px var(--hd);margin:0 4px}.kbox b{color:var(--tx)}
 .chev{color:var(--mut);transition:transform .2s;font-size:18px}
 .day.open .cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
@@ -70,6 +79,7 @@ h1 span{color:var(--kb)}
 .pane{display:none}.pane.on{display:block}
 .stage{top:52px!important}
 @media (min-width:900px){.stage{top:66px!important}}
+.bk{display:flex;gap:8px;margin-top:10px}.bk button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:700 15px var(--hd);letter-spacing:.5px;cursor:pointer}
 .kc{font:700 13px var(--hd);letter-spacing:.5px;color:#ff9f43;margin-top:3px}.kbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:12.5px;color:var(--mut)}.kbox input{width:64px;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:5px 7px;font:700 15px var(--hd);margin:0 4px}.kbox b{color:var(--tx)}
 .chev{transform:rotate(90deg)}
 .db{display:none;padding:0 14px 14px}
@@ -197,9 +207,28 @@ footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1px;marg
 
   <div class="eyebrow">Calorías</div>
   <div class="kbox">🔥 <b>Calorías aproximadas por sesión</b> según tu peso: <input id="peso" type="number" min="40" max="200" step="0.5"> kg<div style="margin-top:4px">Se calcula con el gasto típico de cada tipo de entrenamiento (fuerza con descansos, circuito de kettlebell, cardio) y su duración. El valor real cambia según tu intensidad, descansos y metabolismo; tómalo como guía, no como cifra exacta.</div><div id="ksem" style="margin-top:4px"></div></div>
+  <div class="eyebrow">Respaldo de tus datos</div>
+  <div class="kbox"><b>Tus datos quedan guardados en este celular.</b> Para no perderlos si borras los datos de Chrome o cambias de celular, guarda un respaldo de vez en cuando.
+   <div class="bk"><button id="bkSave">⬇ Guardar respaldo</button><button id="bkLoad">⬆ Restaurar</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div><div id="bkMsg" style="margin-top:6px"></div></div>
   </section>
   <section class="pane" id="p-food">
-  <div class="eyebrow">Alimentación</div>
+  <div class="eyebrow">Registro de comidas</div>
+  <div class="fd">
+    <div class="cal-top"><button id="fPrev" aria-label="Día anterior">‹</button><b id="fDay">Hoy</b><button id="fNext" aria-label="Día siguiente">›</button></div>
+    <div class="frow"><span><b id="fK">0</b> kcal</span><span id="fKr"></span></div><div class="fbar"><i id="fKb"></i></div>
+    <div class="frow"><span><b id="fP">0</b> g proteína</span><span id="fPr"></span></div><div class="fbar p"><i id="fPb"></i></div>
+    <div id="fList"></div>
+    <div class="fbtns"><button id="fCam">📷 Tomar foto</button><button id="fGal">🖼 Galería</button></div>
+    <input type="file" id="fCamI" accept="image/*" capture="environment" hidden><input type="file" id="fGalI" accept="image/*" hidden>
+    <div id="fPhoto" hidden></div>
+    <input id="fQ" class="fin" type="search" placeholder="Buscar alimento: arroz, arepa, pollo…" autocomplete="off">
+    <div id="fRes"></div>
+    <details class="fman"><summary>Agregar otro a mano</summary>
+      <input id="fmN" class="fin" placeholder="Nombre" maxlength="60"><div class="fbtns"><input id="fmK" class="fin" type="number" inputmode="numeric" min="0" max="5000" placeholder="kcal"><input id="fmP" class="fin" type="number" inputmode="numeric" min="0" max="300" placeholder="proteína g"><button id="fmA">Agregar</button></div></details>
+    <div class="cal-note" id="fAvg"></div>
+    <div class="cal-note">Son valores aproximados por porción. Lo que más cambia el resultado es el aceite, las salsas y el tamaño de la porción.</div>
+  </div>
+  <div class="eyebrow">Guía de comidas</div>
   <div class="targets">
     <div class="tg"><b>1.900–2.100</b><span>kcal / día · déficit moderado</span></div>
     <div class="tg"><b>150–165 g</b><span>proteína / día</span></div>
@@ -231,7 +260,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1px;marg
   </div>
 
   </section>
-  <footer>PLAN ACTUALIZADO 19.11.2026 · REVISAR EN 4 SEMANAS</footer>
+  <footer>PLAN ACTUALIZADO 21.12.2026 · REVISAR EN 4 SEMANAS</footer>
 </div>
 
 <div class="timer"><div class="tin">
@@ -261,6 +290,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1px;marg
 </div>
 
 <script src="lib/three.min.js"></script>
+<script src="lib/atleta.js"></script>
 <script>
 /* ================= DATOS DEL PLAN ================= */
 const GYM='var(--gym)',KB='var(--kb)',CAR='var(--cardio)',RST='var(--rest)';
@@ -292,9 +322,11 @@ const DAYS=[
                       ['Zancada atrás con la pesa al lado','3 × 8–12 c/pierna','Rodilla de atrás casi toca el piso; torso recto.','zancadaAtras'],
                       ['Swing ruso','3 × 12–15','La fuerza viene de la cadera, no de los brazos.','swing']]],
      ['c','Calistenia',[['Puente de glúteo','2 × 15','Aprieta glúteos arriba 1 s.','puente']]]]},
- {d:'Día 3',t:'Mixto kettlebell',c:KB,m:'Cuerpo completo solo con kettlebell · ~45 min',
-  n:'<b>Formato:</b> bloque A de fuerza y bloque B de potencia, 3 series cada ejercicio. <b>Descanso:</b> 1 min. <b>Pesa:</b> 12 kg (16 kg en thruster y zancada si vas bien). <b>Isométricos:</b> los últimos 5 s deben costar; nunca dejes de respirar. Usa el botón verde AGUANTE.',
+ {d:'Día 3',t:'Mixto kettlebell',c:KB,m:'Landmine + kettlebell de cuerpo completo · ~55 min',
+  n:'<b>Landmine primero:</b> empieza con la barra sola y sube de a 2,5–5 kg. <b>Formato:</b> bloque A de fuerza y bloque B de potencia, 3 series cada ejercicio. <b>Descanso:</b> 1 min. <b>Pesa:</b> 12 kg (16 kg en thruster y zancada si vas bien). <b>Isométricos:</b> los últimos 5 s deben costar; nunca dejes de respirar. Usa el botón verde AGUANTE.',
   b:[['w','Calentamiento',[['Pases alrededor del cuerpo','2 × 8 c/lado','Cambia de mano por delante y por detrás sin girar la cadera.','pases']]],
+     ['g','Landmine (barra)',[['Zancada con press landmine','3 × 8 c/lado','Un pie adelante; empuja la barra adelante y arriba con el brazo contrario.','lmPress'],
+                      ['Remo landmine a dos manos','3 × 10','Barra entre las piernas; jala el agarre hacia el abdomen.','lmRow']],'lm'],
      ['k','Bloque A · Fuerza',[['Thruster rotacional','3 × 10','Sentadilla goblet y al subir gira y empuja la pesa arriba.','rotThruster'],
                       ['Swing diagonal + zancada atrás','3 × 8 c/lado','Swing con las dos manos en diagonal; al bajar, zancada atrás con la pesa por fuera de la rodilla de adelante.','swingLunge'],
                       ['Clean al pecho','3 × 8 c/lado','La pesa rueda sobre el antebrazo, no lo golpea.','clean'],
@@ -317,9 +349,11 @@ const DAYS=[
                       ['Airbike','4 min','Empuja y jala con los brazos mientras pedaleas.','airbike'],
                       ['Caminadora','4 min','Trote suave; pisa debajo de la cadera.','treadmill'],
                       ['Escaladora','4 min','Pisa el escalón completo; manos solo de apoyo.','stairs']]]]},
- {d:'Día 5',t:'Mixto cuerpo completo',c:KB,m:'Máquinas de abdomen + kettlebell de cuerpo completo · ~50 min',
-  n:'<b>Orden:</b> calentamiento → máquinas de abdomen → flujos de kettlebell → potencia → isométricos. <b>Descanso:</b> 1 min. <b>Pesa:</b> 12 kg en los flujos de rodillas (son de coordinación), 16 kg en snatch si vas bien. Usa una colchoneta para la rodilla.',
+ {d:'Día 5',t:'Mixto cuerpo completo',c:KB,m:'Landmine + abdomen + kettlebell de cuerpo completo · ~60 min',
+  n:'<b>Orden:</b> calentamiento → landmine → máquinas de abdomen → flujos de kettlebell → potencia → isométricos. <b>Descanso:</b> 1 min. <b>Pesa:</b> 12 kg en los flujos de rodillas (son de coordinación), 16 kg en snatch si vas bien. Usa una colchoneta para la rodilla.',
   b:[['w','Calentamiento',[['Halo','2 × 6 c/lado','Moviliza hombros y activa el core.','halo']]],
+     ['g','Landmine (barra)',[['Zancada con press landmine','3 × 8 c/lado','Un pie adelante; empuja la barra adelante y arriba con el brazo contrario.','lmPress'],
+                      ['Giro landmine (arcoíris)','3 × 8 c/lado','Lleva la punta de la barra de cadera a cadera pasando por arriba.','lmTwist']],'lm'],
      ['g','Máquinas (core)',[['Crunch en máquina de abdomen','3 × 15','Enrolla el tronco hacia las rodillas; exhala al bajar el pecho.','abMach'],
                       ['Abdominal declinado con kettlebell y press','3 × 8 c/lado','Pesa al pecho; al subir, empújala arriba con un brazo.','abBenchKb']]],
      ['k','Bloque A · Flujos de kettlebell',[['Halo + bajada a rodilla','3 × 4 c/lado','Halo de pie, baja a una rodilla, otro halo y vuelve a subir.','haloKneel'],
@@ -333,7 +367,7 @@ const DAYS=[
  {d:'Día 6',t:'Descanso',c:RST,rest:1,m:'Recuperación',n:'Caminata suave o movilidad. Nada de pesas. Al día siguiente vuelve a empezar el ciclo.',b:[]}
 ];
 /* gasto aprox. = MET × 3,5 × peso(kg) / 200 × minutos  (rango bajo–alto de intensidad) */
-const KCAL=[{min:75,met:[4.5,6]},{min:70,met:[4.5,6]},{min:45,met:[6,8]},{min:55,met:[6.5,8.5]},{min:50,met:[5,7]},{min:0,met:[0,0]}];
+const KCAL=[{min:75,met:[4.5,6]},{min:70,met:[4.5,6]},{min:55,met:[6,8]},{min:55,met:[6.5,8.5]},{min:60,met:[5,7]},{min:0,met:[0,0]}];
 function kcalRange(i){const w=+(S.peso||82),k=KCAL[i];if(!k||!k.min)return null;const f=m=>Math.round(m*3.5*w/200*k.min/10)*10;return [f(k.met[0]),f(k.met[1])]}
 const HOW={
  halo:['Toma la pesa de los cuernos frente a la barbilla y pásala alrededor de la cabeza, rozando la nuca.','codos cerca de la cara y abdomen apretado para no arquear la espalda.'],
@@ -372,6 +406,9 @@ const HOW={
  plankRot:['Plancha alta con la pesa bajo el pecho. Tómala y súbela hasta arriba girando el pecho hacia el lado; baja controlado.','pies un poco abiertos para equilibrarte; la cadera no cae.'],
  pushHold:['Baja en flexión hasta que el pecho quede a un puño del piso y quédate ahí.','cuerpo recto de cabeza a talones y respira.'],
  splitHold:['Un pie adelante y otro atrás. Baja hasta que ambas rodillas estén a 90° y aguanta.','pecho levantado y peso en el talón de adelante.'],
+ lmPress:['Barra en un hombro y el pie contrario adelante. Dobla las rodillas y, al empujar el piso, lleva el cuerpo adelante y estira el brazo hasta quedar en una sola línea.','abdomen apretado y sin arquear la espalda baja; baja la barra despacio al hombro.'],
+ lmRow:['De pie con la barra entre las piernas y la cadera atrás. Con un agarre en V bajo la barra, jala hacia el abdomen y baja controlado.','espalda recta todo el tiempo; codos pegados al cuerpo.'],
+ lmTwist:['Toma la punta de la barra con las dos manos y brazos casi estirados. Llévala en arco de una cadera a la otra pasando frente a la cara.','gira cadera y pies junto con el tronco; no dobles solo la espalda baja.'],
  doorPush:['Frente a una pared, manos a la altura del pecho y un pie atrás. Empuja la pared con toda tu fuerza durante 5 s.','empuja de golpe, lo más rápido posible; descansa entre intentos.'],
  haloKneel:['Pesa por los cuernos frente a la barbilla. Haz un halo de pie, da un paso atrás hasta apoyar la rodilla, haz otro halo y vuelve a subir.','torso recto al bajar y subir; alterna la pierna que va atrás.'],
  kneelCast:['Rodilla de atrás en el piso. Toma la pesa del piso junto a la rodilla de adelante y llévala en diagonal por encima del hombro contrario, rodeando la cabeza, y de vuelta abajo.','abdomen y glúteo de la pierna de atrás apretados; el movimiento es fluido, no a golpes.'],
@@ -433,11 +470,84 @@ function drawCal(){const el=document.getElementById('cal');if(!el)return;const H
 const CUBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>';
 const EXINFO={};
 
-function exList(D){const L=[];D.b.forEach((B,bi)=>B[2].forEach((e,j)=>L.push({e,bi,j,cls:B[0],blk:B[1]})));return L}
+function exList(D){const L=[];let n=0;D.b.forEach((B,bi)=>{const kid=B[3]||n++;B[2].forEach((e,j)=>L.push({e,bi,kid,j,cls:B[0],blk:B[1]}))});return L}
 const PLAY='▶';
 function semKcal(){let a=0,b=0;DAYS.forEach((D,i)=>{const r=kcalRange(i);if(r){a+=r[0];b+=r[1]}});const e=document.getElementById('ksem');if(e)e.innerHTML='<b>Ciclo completo (6 días):</b> ~'+a+'–'+b+' kcal de entrenamiento.'}
 (()=>{const pi=document.getElementById('peso');if(!pi)return;pi.value=S.peso||82;pi.oninput=()=>{const v=+pi.value;if(v>=40&&v<=200){S.peso=v;save();document.querySelectorAll('.day .kc').forEach((el,k)=>{});render()}}})();
-function setTab(t){S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+// pedir a Chrome que no borre los datos por falta de espacio
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(()=>{const msg=t=>{const m=document.getElementById('bkMsg');if(m)m.textContent=t};
+ const sv=document.getElementById('bkSave'),ld=document.getElementById('bkLoad'),fi=document.getElementById('bkFile');if(!sv)return;
+ sv.onclick=async()=>{const data=JSON.stringify({app:'plan-gym',fecha:new Date().toISOString(),datos:S});const name='plan-gym-respaldo-'+iso(new Date())+'.json';
+  try{const d=window.claude&&claude.use&&await claude.use('downloads');if(d){await d.save({filename:name,data});msg('Respaldo listo ✔');return}}catch(e){msg('No se guardó el respaldo');return}
+  try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Respaldo Plan Gym'});msg('Respaldo listo ✔');return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Respaldo descargado: '+name)}
+  catch(e){try{await navigator.clipboard.writeText(data);msg('Respaldo copiado al portapapeles')}catch(e2){msg('No se pudo guardar el respaldo aquí')}}};
+ ld.onclick=()=>fi.click();
+ fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='plan-gym'||!j.datos)throw 0;
+  S=j.datos;save();msg('Datos restaurados ✔ ('+(j.fecha||'').slice(0,10)+')');render();drawCal();drawFood();const pi=document.getElementById('peso');if(pi)pi.value=S.peso||82}catch(e){msg('Ese archivo no es un respaldo válido')}};r.readAsText(f);fi.value=''}})();
+/* ================= REGISTRO DE COMIDAS ================= */
+// [nombre y porción, kcal, proteína g] · valores típicos aproximados
+const FOODS=[['Huevo (1)',75,6],['Huevos pericos (2 huevos)',220,13],['Arepa blanca (1 mediana, 100 g)',200,4],['Arepa con queso (1)',300,11],['Pan integral (2 tajadas)',140,7],['Pan blanco (1 unidad, 50 g)',140,4],['Queso campesino (1 tajada, 30 g)',80,5],
+['Cereal integral (1 taza, 40 g)',150,4],['Avena en hojuelas (40 g secos)',150,5],['Leche entera (1 vaso, 200 ml)',125,6],['Leche descremada (1 vaso, 200 ml)',70,7],['Yogur griego natural (170 g)',125,17],['Proteína en polvo (1 scoop)',120,24],
+['Arroz cocido (1 puño, 150 g)',195,4],['Pasta cocida (1 puño, 150 g)',235,8],['Papa cocida (1 mediana, 150 g)',130,3],['Yuca cocida (100 g)',160,1],['Tajadas de maduro fritas (100 g)',250,1],['Patacón (1 grande)',200,1],['Fríjoles (1 taza)',220,15],['Lentejas (1 taza)',230,18],['Garbanzos (1 taza)',265,14],
+['Pechuga de pollo (150 g cocida)',250,46],['Carne magra de res (150 g cocida)',300,42],['Lomo de cerdo (150 g cocido)',290,40],['Pescado blanco (150 g cocido)',190,39],['Salmón (150 g cocido)',310,34],['Atún en agua (1 lata escurrida)',125,27],['Chicharrón (50 g)',270,15],['Chorizo (1)',280,13],
+['Ensalada sin aderezo (1 plato)',30,1],['Verduras cocidas (1 taza)',60,3],['Aguacate (1/4)',80,1],['Aceite (1 cucharada)',120,0],['Mayonesa (1 cucharada)',95,0],['Maní (1 puñado, 30 g)',170,7],
+['Banano (1)',105,1],['Manzana (1)',95,0],['Naranja (1)',65,1],['Papaya (1 taza)',60,1],['Mango (1 taza)',100,1],['Fresas (1 taza)',50,1],
+['Empanada frita (1)',250,7],['Buñuelo (1 grande)',280,8],['Pandebono (1)',200,6],['Almojábana (1)',200,7],['Natilla (1 porción)',220,4],['Tamal (1)',500,20],['Ajiaco (1 plato)',500,35],['Sancocho (1 plato)',550,35],['Bandeja paisa (1 completa)',1300,55],
+['Hamburguesa (1)',550,28],['Perro caliente (1)',450,15],['Pizza (1 porción)',285,12],['Papas fritas (1 porción mediana)',340,4],['Salchipapa (1 porción)',750,18],['Papas de paquete (1 pequeño, 30 g)',160,2],['Galletas dulces (1 paquete)',150,2],['Chocolatina (30 g)',160,2],['Helado (1 bola)',140,2],
+['Gaseosa (400 ml)',170,0],['Gaseosa sin azúcar (400 ml)',0,0],['Agua con gas',0,0],['Cerveza (330 ml)',140,1],['Aguardiente (1 copa, 45 ml)',100,0],['Jugo con azúcar (1 vaso)',130,1],['Aguapanela (1 vaso)',90,0],['Café negro sin azúcar',5,0],['Café con leche (1 taza)',90,5],['Azúcar (1 cucharadita)',16,0]];
+const FGOAL={k0:1900,k1:2100,p0:150,p1:165};
+const FPROMPT='Estima las calorías y la proteína de la comida de esta foto (contexto: comida colombiana). Incluye el aceite o las salsas que se noten. Responde SOLO con una línea por alimento, sin títulos ni texto extra, con este formato exacto:\nAlimento (porción estimada) | kcal | proteína en gramos\nUsa números enteros. Si en la foto no hay comida, responde: SIN COMIDA';
+let fD=new Date(),fBlob=null,fUrl=null,fBusy=false;
+const $f=id=>document.getElementById(id),nrm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const fKey=()=>iso(fD);
+const fSum=L=>(L||[]).reduce((a,x)=>[a[0]+x.k*x.q,a[1]+x.p*x.q],[0,0]);
+function fAdd(n,k,p){S.food=S.food||{};const L=S.food[fKey()]=S.food[fKey()]||[];const e=L.find(x=>x.n===n&&x.k===k&&x.p===p);if(e)e.q++;else L.push({n,k,p,q:1});save();drawFood()}
+function fRow(n,k,p){const r=mk('div','fit'),g=mk('div','grow',n);g.append(mk('small','',Math.round(k)+' kcal · '+Math.round(p)+' g proteína'));r.append(g);return r}
+function fBtn(t,lbl,fn,cls){const b=mk('button',cls||'',t);b.setAttribute('aria-label',lbl);b.onclick=fn;return b}
+function drawFood(){S.food=S.food||{};const L=S.food[fKey()]||[],[k,p]=fSum(L),now=new Date(),y=new Date();y.setDate(now.getDate()-1);
+ $f('fDay').textContent=fKey()===iso(now)?'Hoy':fKey()===iso(y)?'Ayer':fD.getDate()+' '+MES[fD.getMonth()];$f('fNext').disabled=fKey()>=iso(now);$f('fNext').style.opacity=$f('fNext').disabled?.35:1;
+ $f('fK').textContent=Math.round(k);$f('fP').textContent=Math.round(p);
+ $f('fKr').textContent='meta '+FGOAL.k0+'–'+FGOAL.k1;$f('fPr').textContent='meta '+FGOAL.p0+'–'+FGOAL.p1+' g';
+ $f('fKb').style.width=Math.min(100,k/FGOAL.k1*100)+'%';$f('fPb').style.width=Math.min(100,p/FGOAL.p0*100)+'%';
+ const box=$f('fList');box.textContent='';
+ L.forEach((x,i)=>{const r=fRow(x.n,x.k*x.q,x.p*x.q);r.append(fBtn(x.q<=.5?'✕':'−','Menos '+x.n,()=>{if(x.q<=.5)L.splice(i,1);else x.q-=.5;if(!L.length)delete S.food[fKey()];save();drawFood()}),mk('span','q','×'+String(x.q).replace('.',',')),fBtn('+','Más '+x.n,()=>{x.q+=.5;save();drawFood()}));box.append(r)});
+ if(!L.length)box.append(mk('div','cal-note','Sin comidas registradas. Busca un alimento o toma una foto.'));
+ const ds=Object.keys(S.food).filter(d=>S.food[d].length&&d<iso(now)).sort().slice(-7);
+ $f('fAvg').textContent=ds.length>1?'Promedio de los últimos '+ds.length+' días registrados: '+Math.round(ds.reduce((a,d)=>a+fSum(S.food[d])[0],0)/ds.length)+' kcal y '+Math.round(ds.reduce((a,d)=>a+fSum(S.food[d])[1],0)/ds.length)+' g de proteína.':''}
+function fSearch(){const q=nrm($f('fQ').value.trim()),box=$f('fRes');box.textContent='';if(!q)return;const R=FOODS.filter(f=>q.split(/\s+/).every(w=>nrm(f[0]).includes(w))).slice(0,8);
+ R.forEach(f=>{const r=fRow(...f);r.append(fBtn('+','Agregar '+f[0],()=>{fAdd(...f);$f('fQ').value='';fSearch()},'add'));box.append(r)});
+ if(!R.length)box.append(mk('div','cal-note','No está en la lista. Agrégalo a mano o con una foto.'))}
+function fParse(t){return t.split('\n').map(l=>l.replace(/^[\s\-*•|]+|[\s|]+$/g,'').split('|').map(x=>x.trim())).filter(c=>c.length>=3).map(c=>{const num=x=>{const m=x.replace(/(\d)[.,](?=\d{3}\b)/g,'$1').match(/\d+/);return m?+m[0]:NaN};return [c[0].replace(/\*/g,'').slice(0,80),num(c[1]),num(c[2])]}).filter(c=>c[0]&&c[1]>=0&&c[1]<=5000&&c[2]>=0&&c[2]<=300)}
+let claudeSample=null;
+(async()=>{try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s&&(await s.limits()).images)claudeSample=s}}catch(e){}})();
+async function fShrink(file){const img=new Image(),u=URL.createObjectURL(file);try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});const m=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*m);c.height=Math.round(img.naturalHeight*m);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+function fFound(R,box){box.textContent='';if(!R.length){box.append(mk('div','fmsg','No reconocí alimentos en la respuesta. Prueba con otra foto o agrégalos a mano.'));return}
+ R.forEach(f=>{const r=fRow(...f);r.append(fBtn('✕','Quitar '+f[0],()=>fFound(R.filter(x=>x!==f),box)));box.append(r)});
+ const b=mk('div','fbtns'),a=mk('button','pri','Agregar '+R.length+(R.length>1?' alimentos':' alimento'));a.onclick=()=>{R.forEach(f=>fAdd(...f));fClose()};b.append(a);box.append(b)}
+function fClose(){const P=$f('fPhoto');P.hidden=true;P.textContent='';if(fUrl)URL.revokeObjectURL(fUrl);fUrl=fBlob=null}
+async function fPick(inp){const file=inp.files[0];inp.value='';if(!file)return;fClose();const P=$f('fPhoto');P.hidden=false;
+ try{fBlob=await fShrink(file)}catch(e){P.append(mk('div','','No pude abrir esa imagen. Prueba con otra foto.'));return}
+ fUrl=URL.createObjectURL(fBlob);const im=mk('img');im.src=fUrl;im.alt='Foto de la comida';const res=mk('div'),msg=mk('div','fmsg'),bs=mk('div','fbtns'),x=mk('button','','Cancelar');x.onclick=fClose;P.append(im);
+ if(claudeSample){const go=mk('button','pri','Calcular calorías');go.onclick=async()=>{if(fBusy)return;fBusy=true;go.disabled=true;msg.textContent='Analizando la foto…';const mine=fBlob;
+   try{const r=await claudeSample(FPROMPT,{images:[mine],modelTier:'default',cache:false});if(mine===fBlob){msg.textContent='Revisa la estimación antes de agregarla:';fFound(fParse(r.text),res)}}
+   catch(e){if(mine===fBlob)msg.textContent=e&&e.code==='rate_limited'?'Llegaste al límite de uso por ahora. Prueba más tarde.':e&&e.code==='not_granted'?'Necesito tu permiso para analizar la foto con Claude.':'No pude analizar la foto. Inténtalo de nuevo.'}
+   fBusy=false;go.disabled=false};bs.append(go,x);P.append(bs,msg,res)}
+ else{const foto=new File([fBlob],'comida.jpg',{type:'image/jpeg'}),can=navigator.canShare&&navigator.canShare({files:[foto]});
+  P.append(mk('div','','1. Envía la foto a la app de Claude. La pregunta queda copiada: pégala junto a la foto.'));
+  const send=mk('button','pri','Enviar a Claude');send.onclick=async()=>{try{navigator.clipboard.writeText(FPROMPT).catch(()=>{})}catch(e){}
+   if(!can){msg.textContent='Este navegador no deja compartir la foto. La pregunta quedó copiada: abre Claude, adjunta la foto y pégala.';return}
+   try{await navigator.share({files:[foto],text:FPROMPT})}catch(e){if(!e||e.name!=='AbortError')msg.textContent='No se pudo compartir. Abre Claude, adjunta la foto y pega la pregunta.'}};
+  bs.append(send,x);const ta=mk('textarea','fin');ta.rows=3;ta.placeholder='Pega aquí la respuesta de Claude';ta.setAttribute('aria-label','Respuesta de Claude');ta.oninput=()=>{if(ta.value.trim())fFound(fParse(ta.value),res);else res.textContent=''};
+  P.append(bs,msg,mk('div','fmsg','2. Copia la respuesta y pégala aquí:'),ta,res)}}
+$f('fPrev').onclick=()=>{fD.setDate(fD.getDate()-1);drawFood()};$f('fNext').onclick=()=>{if(fKey()<iso(new Date())){fD.setDate(fD.getDate()+1);drawFood()}};
+$f('fQ').oninput=fSearch;$f('fCam').onclick=()=>$f('fCamI').click();$f('fGal').onclick=()=>$f('fGalI').click();$f('fCamI').onchange=e=>fPick(e.target);$f('fGalI').onchange=e=>fPick(e.target);
+$f('fmA').onclick=()=>{const n=$f('fmN').value.trim(),k=+$f('fmK').value,p=+$f('fmP').value||0;if(!n){$f('fmN').focus();return}if($f('fmK').value===''||!(k>=0&&k<=5000)){$f('fmK').focus();return}fAdd(n,k,Math.min(300,Math.max(0,p)));['fmN','fmK','fmP'].forEach(i=>$f(i).value='')};
+drawFood();
+function setTab(t){if(t==='food'){fD=new Date();drawFood()}S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));window.scrollTo(0,0);if(t==='train')render();else{stop3D();if(t==='prog')drawCal()}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 function render(){
@@ -452,7 +562,7 @@ function render(){
    <div class="so-bot"><div class="grow"><div class="so-s"></div><div class="so-m"></div></div><button class="sbtn" data-a="slow" aria-label="Lento">½×</button><button class="sbtn" data-a="play" aria-label="Pausa">❚❚</button></div></div>`;
   h+=`<div class="list"><div class="note">${D.n}</div>`;
   let lastB=-1;
-  L.forEach((it,n)=>{const e=it.e,k=`e${i}_${it.bi}_${it.j}`;EXINFO[e[3]]=EXINFO[e[3]]||{n:e[0],b:it.blk};
+  L.forEach((it,n)=>{const e=it.e,k=`e${i}_${it.kid}_${it.j}`;EXINFO[e[3]]=EXINFO[e[3]]||{n:e[0],b:it.blk};
    if(it.bi!==lastB){h+=`<div class="blk ${it.cls}">${it.blk}</div>`;lastB=it.bi}
    h+=`<div class="ex" data-n="${n}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><div class="grow"><div class="exn">${e[0]}</div><div class="exs">${e[1]}</div><div class="cue">${howHTML(e)}</div></div><div class="pl">${PLAY}</div></div>`});
   if(D.cardio){h+=`<div class="cg"><div class="cg-step" id="cgs">Listo para empezar</div><div class="cg-name" id="cgn">Plancha (core)</div><div class="cg-clock" id="cgc">1:00</div><div class="cg-dots" id="cgd">${WORK.map(()=>'<i></i>').join('')}</div><div class="cg-btns"><button class="pri" id="cgp">▶ Iniciar</button><button id="cgk">Saltar</button><button id="cgr">↺</button></div></div>`}
@@ -793,6 +903,18 @@ const ANIM={
   {pitch:66,s:66,a:8,e:0,fw:75,nk:-20},{pitch:84,s:-50,a:32,e:118,fw:85,nk:-20},.7,.7,{e:1.6,pitch:.3})},
  splitHold:{anchor:'R',mus:'Cuádriceps y glúteos (isométrico)',T:6,gen:holdGen(6,
   {ha:6,ik2:[0,.3,.25],s:22,a:-16,e:142},{hR:82,kR:88,hL:-18,kL:96,fwL:55,ik2:[0,.3,.25],s:22,a:-16,e:142,sp:-3},.8,.8,{kR:1.4,hR:.8})},
+ /* ---- landmine: la mano recorre el arco real de una barra anclada al piso ---- */
+ lmPress:{mach:'lm',lm:{a:[.12,.06,1.4],hands:'L'},fixed:[0,.78,-.5],camYaw:-48,camEl:14,mus:'Hombro, pecho, core, glúteos y cuádriceps',T:2.9,gen:t=>{
+  const u=t<.35?0:t<.95?sst((t-.35)/.6):t<1.5?1:t<2.6?1-sst((t-1.5)/1.1):0,y=1.2+.45*u,x=.2-.04*u;
+  return {ry:-.05*(1-u),rz:-.05+.2*u,ftR:[-.11,.075,-.16],ftL:[.12,.138,-1],fwL:36,sp:18+17*u,tw:14-36*u,nk:-16-8*u,
+   ikWL:[x,y,lmZ(LMP,x,y,2)],sL:40+110*u,aL:6,eL:130-125*u,sR:10-30*u,aR:14,eR:70+35*u}}},
+ lmRow:{mach:'lm',lm:{a:[0,.06,-1.45],hands:'V'},fixed:[0,.74,-.02],camYaw:52,camEl:20,mus:'Dorsales, espalda media, bíceps y glúteos',T:2.4,gen:t=>{
+  const u=t<.25?0:t<.85?sst((t-.25)/.6):t<1.15?1:t<2.1?1-sst((t-1.15)/.95):0,y=.52+.27*u,z=-1.45+Math.sqrt(3.5-(y-.06)**2);
+  return {rz:-.08,ftL:[.27,.075,.05],ftR:[-.27,.075,.05],sp:58-3*u,nk:-34,ikWL:[.07,y,z],ikWR:[-.07,y,z],s:58-75*u,a:4+6*u,e:6+95*u}}},
+ lmTwist:{mach:'lm',lm:{a:[0,.06,1.55],hands:'2'},fixed:[0,.86,-.3],camYaw:-32,camEl:18,mus:'Oblicuos, core, hombros y cadera',T:3.4,gen:t=>{
+  const c=Math.cos(t/3.4*Math.PI*2),q=Math.sign(c)*Math.pow(Math.abs(c),.75),x=.36*q,y=1.5-.46*q*q,L=1.98,h=L-.11,
+   P1=l=>{const z0=lmZ([0,.06,1.55],x,y,L),k=l/L;return [x*k,.06+(y-.06)*k,1.55+(z0-1.55)*k]};
+  return {ry:-.05*q*q,ftL:[.24,.075,-.3],ftR:[-.24,.075,-.3],sp:4+10*q*q,tw:38*q,yaw:0,nk:-4,ikWL:P1(q>=-2?L:h),ikWR:P1(h),s:75-30*q*q,a:-6,e:22}}},
  doorPush:{mach:'door',fixed:[0,.92,0],camYaw:80,mus:'Pecho, hombros, tríceps y core (fuerza máxima)',T:5,gen:holdGen(5,
   {ftL:[.12,.075,.2],ftR:[-.12,.075,-.36],sp:16,ikWL:[.24,1.3,.42],ikWR:[-.24,1.3,.42],s:70,a:-6,e:60,nk:-10},
   {ftL:[.12,.075,.2],ftR:[-.12,.075,-.36],sp:22,ikWL:[.24,1.3,.55],ikWR:[-.24,1.3,.55],s:80,a:-6,e:30,nk:-14},.35,.8,{sp:.7,nk:.8})},
@@ -804,6 +926,138 @@ const ANIM={
  pantorrilla:{step:1,mach:'calf',mus:'Pantorrillas (gemelos y sóleo)',f:[
   P({d:.6,a:10,fw:-8}),P({d:.15,a:10,fw:-8}),P({d:.6,a:10,fw:28}),P({d:.35,a:10,fw:28})]}
 };
+
+/* ==== Atleta: cuerpo humano de una sola piel movido por el esqueleto de la app ==== */
+const ATM=[['pecho',/pecho/],['hombro',/hombro|deltoide/],['biceps',/b[ií]ceps/],['triceps',/tr[ií]ceps/],['antebrazo',/antebrazo|agarre/],['abs',/core|abdom|recto/],['oblicuo',/oblicuo|core|rotacional/],
+ ['dorsal',/dorsal|espalda|redondo|romboide/],['trapecio',/trapecio|espalda alta|espalda media|romboide/],['lumbar',/espalda baja|lumbar/],['gluteo',/gl[uú]teo|cadera/],['cuad',/cu[aá]driceps|pierna/],['femoral',/femoral|pierna/],['aductor',/aductor/],['pantorrilla',/pantorrilla|gemelo|s[oó]leo/]];
+function musLevels(txt){const t=(txt||'').toLowerCase().replace(/\btr[ií]ceps/g,'trxceps'),parts=t.split(/,| y | e |\+/).map(x=>x.trim()).filter(Boolean),o={};
+ parts.forEach((p,i)=>{const k=i<2?1:i<4?.72:.55;ATM.forEach(([id,re])=>{let q=p;if(id==='triceps')q=p.replace(/trxceps/g,'triceps');if(id==='dorsal'&&/espalda baja/.test(p))return;if(id==='oblicuo'&&/core/.test(p)){o[id]=Math.max(o[id]||0,k*.6);return}if(re.test(q))o[id]=Math.max(o[id]||0,k)})});return o}
+function buildAthlete(A,scene,rig){
+ const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+ const n=A.n,qp=dec(A.p,Uint16Array),pos=new Float32Array(n*3),sz=A.mx.map((v,i)=>(v-A.mn[i])/65535);
+ for(let i=0;i<n*3;i++)pos[i]=qp[i]*sz[i%3]+A.mn[i%3];
+ const nr=dec(A.nr,Int8Array),nor=new Float32Array(n*3);for(let i=0;i<n*3;i++)nor[i]=nr[i]/127;
+ const uvq=dec(A.uv,Uint16Array),uv=new Float32Array(n*2);for(let i=0;i<n*2;i++)uv[i]=uvq[i]/65535;
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ g.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint16Array(dec(A.si,Uint8Array)),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(dec(A.sw,Uint8Array),4,true));
+ const zn=dec(A.zn,Uint8Array),act=new Float32Array(n);g.setAttribute('act',new THREE.BufferAttribute(act,1));
+ g.setIndex(new THREE.BufferAttribute(dec(A.ix,Uint16Array),1));
+ // manos: posición relajada/abierta y cerrada
+ const hi=dec(A.hi,Uint16Array),hq=dec(A.hp,Uint16Array),hnq=dec(A.hn,Int8Array),H={L:[],R:[]};
+ for(let j=0;j<hi.length;j++){const i=hi[j],e={i,p0:[pos[i*3],pos[i*3+1],pos[i*3+2]],n0:[nor[i*3],nor[i*3+1],nor[i*3+2]],p1:[0,1,2].map(k=>hq[j*3+k]*sz[k]+A.mn[k]),n1:[0,1,2].map(k=>hnq[j*3+k]/127)};H[e.p0[0]>0?'L':'R'].push(e)}
+ const mats=[],TL=new THREE.TextureLoader();
+ const tex=(k,srgb,f)=>{const t=TL.load(A.tex[k]);if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+ const U={pulse:{value:1}};
+ const col=c=>new THREE.Color(c).convertSRGBToLinear();
+ const deco=(m,rim,k,glow)=>{m.skinning=true;m.onBeforeCompile=sh=>{sh.uniforms.uPulse=U.pulse;sh.uniforms.rimC={value:col(rim)};sh.uniforms.rimK={value:k};
+   sh.vertexShader='attribute float act;varying float vAct;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vAct=act;');
+   sh.fragmentShader='varying float vAct;uniform float uPulse;uniform vec3 rimC;uniform float rimK;\n'+sh.fragmentShader
+    .replace('#include <color_fragment>','#include <color_fragment>\n float aK=vAct*uPulse;'+(glow?'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.13,.02),aK*'+glow.toFixed(2)+');':''))
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float rimF=pow(1.0-clamp(dot(normalize(vViewPosition),normal),0.0,1.0),3.2);totalEmissiveRadiance+=rimC*rimF*rimK;'+(glow?'totalEmissiveRadiance+=vec3(.9,.16,.02)*aK*(.10+.5*rimF);':''))};
+   m.customProgramCacheKey=()=>'atl'+k+glow+rim;return m};
+ const Mt={
+  skin:deco(new THREE.MeshPhysicalMaterial({map:tex('skin',1),roughness:.52,metalness:0,clearcoat:.18,clearcoatRoughness:.55,envMapIntensity:.75}),0xffb48a,.26,.45),
+  cloth:deco(new THREE.MeshStandardMaterial({color:col(0x6a737e),map:tex('ao',1),normalMap:tex('nm'),normalScale:new THREE.Vector2(1.9,1.9),roughness:.88,envMapIntensity:.4,side:THREE.DoubleSide}),0xa9c4ea,.14,.62),
+  short:deco(new THREE.MeshStandardMaterial({color:col(0x23272e),map:tex('ao',1),normalMap:tex('nm'),normalScale:new THREE.Vector2(1.3,1.3),roughness:.85,envMapIntensity:.4,side:THREE.DoubleSide}),0x8fa4c0,.16,.60),
+  shoe:deco(new THREE.MeshStandardMaterial({map:tex('shoe',1),roughness:.6,envMapIntensity:.6}),0xffffff,.05,0),
+  eye:deco(new THREE.MeshPhysicalMaterial({map:tex('eye',1),color:0xcfc6be,roughness:.12,clearcoat:1,envMapIntensity:.9}),0xffffff,0,0),
+  brow:deco(new THREE.MeshStandardMaterial({map:tex('brow',1),color:0x2a1c14,transparent:true,depthWrite:false,roughness:.9,envMapIntensity:.2,polygonOffset:true,polygonOffsetFactor:-2}),0,0.01,0),
+  hair:deco(new THREE.MeshStandardMaterial({map:tex('hair',1),color:0x6f635a,transparent:true,alphaTest:.06,depthWrite:true,side:THREE.DoubleSide,roughness:.72,envMapIntensity:.35}),0x9fb4d8,.05,0)};
+ let off=0;A.groups.forEach((G,i)=>{g.addGroup(off,G[1],i);off+=G[1];mats.push(Mt[G[0]])});
+ const bones={},list=A.bones.map(b=>{const o=new THREE.Object3D();o.matrixAutoUpdate=false;o.name=b;bones[b]=o;return o});
+ const {root,spine,headG,arms,legs,fig}=rig;
+ const q=()=>new THREE.Quaternion(),v=(x,y,z)=>new THREE.Vector3(x,y,z),ONE=v(1,1,1),I=q(),UP=v(0,1,0);
+ const T=[q(),q(),q(),q(),q(),q()],pv=v(),pw=v(),px=v();
+ const wq=(o,t)=>o.getWorldQuaternion(t),setB=(b,p,r)=>{const B=bones[b];B.matrixWorld.compose(p,r,ONE)};
+ const st=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+ const mB=new THREE.Matrix4(),e1=v(),e2=v(),e3=v();
+ // hand: {flat:[normal,dedos]} | {axis:vec} | null
+ function update(hand,o){o=o||{};
+  const qR=wq(root,q()),qS=wq(spine,q()),qH=wq(headG,q());
+  // la pelvis acompaña la bisagra de cadera
+  const tilt=o.bind?0:(o.tilt===undefined?.38:o.tilt)*spine.rotation.x;
+  const qP=qR.clone().multiply(T[0].setFromAxisAngle(e1.set(1,0,0),tilt));
+  pv.set(0,-.03,0).applyMatrix4(root.matrixWorld);const pP=v(0,.03,0).applyQuaternion(qP).add(pv);
+  setB('PEL',pP,qP);
+  spine.getWorldPosition(pw);px.set(0,.07,0).applyQuaternion(qP).add(pv);
+  setB('SP',pw,qS);setB('SPm',px.lerp(pw,.5).clone(),qP.clone().slerp(qS,.5));
+  headG.getWorldPosition(pw);setB('HD',pw,qH);setB('NK',pw,qS.clone().slerp(qH,.5));
+  ['L','R'].forEach(n=>{const a=arms[n],s=a.s;
+   const sw=a.ab.quaternion.clone().multiply(a.fl.quaternion),tw=a.tw.quaternion,half=I.clone().slerp(tw,.5),loc=sw.clone().multiply(half);
+   const dir=v(0,-1,0).applyQuaternion(sw),up=o.bind?0:st((dir.y+.35)/1.25);
+   a.sh.getWorldPosition(pw);
+   px.set(-s*.022*up,.034*up,0).applyQuaternion(qS).add(pw);
+   setB('SHh'+n,px,qS.clone().multiply(I.clone().slerp(loc,.5)));
+   setB('UA1'+n,px.lerp(pw,.6),qS.clone().multiply(loc));
+   const qU=qS.clone().multiply(sw).multiply(tw);setB('UA'+n,pw,qU);
+   const qF=qU.clone().multiply(a.el.quaternion);a.el.getWorldPosition(pw);
+   setB('ELh'+n,pw,qU.clone().slerp(qF,.5));setB('FA'+n,pw,qF);
+   const wr=v(0,-.235,0).applyQuaternion(qF).add(pw);let qW=qF.clone();const h=hand&&hand[n];
+   if(h&&h.flat){const N=h.flat[0],F=h.flat[1];e1.copy(N).multiplyScalar(-s).normalize();e2.copy(F).multiplyScalar(-1);e2.addScaledVector(e1,-e2.dot(e1)).normalize();e3.crossVectors(e1,e2);qW.setFromRotationMatrix(mB.makeBasis(e1,e2,e3))}
+   else if(h&&h.axis){const ax=e1.copy(h.axis).normalize(),zd=e2.set(0,0,1).applyQuaternion(qF),yd=e3.set(0,-1,0).applyQuaternion(qF);
+     // giro del antebrazo para que el puño quede alineado con el agarre
+     const inv=qF.clone().invert(),l=ax.clone().applyQuaternion(inv);const m=Math.hypot(l.x,l.z);
+     let th=Math.atan2(l.x,l.z);const cand=[th,th+Math.PI,th-Math.PI].filter(t=>Math.abs(t)<=2.0);
+     // pulgar hacia adentro (pronación) si hay empate
+     th=cand.sort((A_,B_)=>(Math.abs(A_)-(s*A_>0?.5:0))-(Math.abs(B_)-(s*B_>0?.5:0)))[0]||0;
+     th=Math.max(-1.6,Math.min(1.6,th))*st((m-.12)/.35);
+     qW.multiply(T[1].setFromAxisAngle(v(0,1,0),th));
+     const z2=v(0,0,1).applyQuaternion(qW),t2=ax.clone();if(t2.dot(z2)<0)t2.negate();const an=Math.min(.7,z2.angleTo(t2));
+     if(an>.01){const c=v().crossVectors(z2,t2);if(c.lengthSq()>1e-8)qW.premultiply(T[2].setFromAxisAngle(c.normalize(),an))}
+   }
+   const rel=qF.clone().invert().multiply(qW),t=T[3].set(0,rel.y,0,rel.w);if(t.lengthSq()<1e-6)t.set(0,0,0,1);t.normalize();if(t.w<0)t.set(-t.x,-t.y,-t.z,-t.w);
+   const q2=qF.clone().multiply(I.clone().slerp(t,.55));setB('FB'+n,pw,q2);
+   // la mano gira sobre el punto de agarre: así el agarre no se mueve
+   if(h&&h.axis){const gp=v(0,-.31,0).applyQuaternion(qF).add(pw);setB('HA'+n,v(0,.075,0).applyQuaternion(qW).add(gp).lerp(wr,.35),qW)}else setB('HA'+n,wr,qW);
+   // pierna
+   const L=legs[n],qT=wq(L.hfl,q()),qN=wq(L.kn,q()),qA=wq(L.an,q());
+   L.hp.getWorldPosition(pw);setB('TH'+n,pw,qT);setB('THh'+n,pw,qP.clone().slerp(qT,.5));
+   L.kn.getWorldPosition(pw);setB('SN'+n,pw,qN);setB('KNh'+n,pw,qN.clone().slerp(qT,.5));
+   L.an.getWorldPosition(pw);setB('FT'+n,pw,qA);
+   const bend=o.bind?0:Math.max(0,Math.min(1.05,(o['fw'+n]||0)*Math.PI/180));
+   px.set(A.toe[0]*s*0,A.toe[1]-.012,A.toe[2]).applyQuaternion(qA).add(pw);setB('TOE'+n,px,qA.clone().multiply(T[4].setFromAxisAngle(e1.set(1,0,0),-bend)))});
+ }
+ // pose de enlace: la misma con la que se preparó la malla
+ const sv=[],keep=o=>sv.push([o,o.rotation.clone(),o.position.clone()]);[root,spine,headG].forEach(keep);['L','R'].forEach(n=>{['ab','fl','tw','el'].forEach(k=>keep(arms[n][k]));['hab','hfl','kn','an'].forEach(k=>keep(legs[n][k]))});
+ root.position.set(0,0,0);root.rotation.set(0,0,0);spine.rotation.set(0,0,0);headG.rotation.set(0,0,0);
+ const D=Math.PI/180,[ba,bs,br,be]=A.bindArm,[la,lh,lk]=A.bindLeg;
+ ['L','R'].forEach(n=>{const a=arms[n],s=a.s,L=legs[n];a.ab.rotation.set(0,0,s*ba*D);a.fl.rotation.set(-bs*D,0,0);a.tw.rotation.set(0,s*br*D,0);a.el.rotation.set(-be*D,0,0);L.hab.rotation.set(0,0,s*la*D);L.hfl.rotation.set(-lh*D,0,0);L.kn.rotation.set(lk*D,0,0);L.an.rotation.set(0,0,0)});
+ // en el enlace el pie está plano respecto al mundo
+ fig.updateMatrixWorld(true);['L','R'].forEach(n=>{const L=legs[n];L.an.quaternion.copy(wq(L.kn,q()).invert())});fig.updateMatrixWorld(true);
+ update(null,{bind:1});
+ const inv=list.map(b=>b.matrixWorld.clone().invert());
+ const mesh=new THREE.SkinnedMesh(g,mats);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.bindMode='detached';mesh.bind(new THREE.Skeleton(list,inv),new THREE.Matrix4());
+ scene.add(mesh);sv.forEach(([o,r,p])=>{o.rotation.copy(r);o.position.copy(p)});['L','R'].forEach(n=>legs[n].an.rotation.set(0,0,0));fig.updateMatrixWorld(true);
+ const amt={L:0,R:0};
+ function setHand(n,t,snap){const a=snap?t:amt[n]+(t-amt[n])*.3;if(Math.abs(a-amt[n])<.004)return;amt[n]=a;const P=g.attributes.position,N=g.attributes.normal;
+  H[n].forEach(e=>{for(let k=0;k<3;k++){pos[e.i*3+k]=e.p0[k]+(e.p1[k]-e.p0[k])*a;nor[e.i*3+k]=e.n0[k]+(e.n1[k]-e.n0[k])*a}});P.needsUpdate=true;N.needsUpdate=true}
+ function setMus(txt){const L=musLevels(txt),lv=A.mus.map(m=>L[m]||0);for(let i=0;i<n;i++)act[i]=Math.min(1,Math.max(lv[zn[i*4]]*zn[i*4+1],lv[zn[i*4+2]]*zn[i*4+3])/255);g.attributes.act.needsUpdate=true}
+ return {mesh,update,setHand,setMus,U,bones,Mt}}
+/* con las dos manos en el asa: la pesa se alinea con las manos y las manos quedan sobre el asa */
+function holdHandle(){const {kbG,arms,spine,fig}=R,p=R.lastP;if(!p||p.kb!=='both'||!kbG.visible||!cur.cfg.kbPhys||horns(p))return;
+ const V=()=>new THREE.Vector3(),y=V().set(0,1,0).applyQuaternion(kbG.quaternion),x=wp(arms.L.hand,V()).sub(wp(arms.R.hand,V()));x.addScaledVector(y,-x.dot(y));
+ if(x.length()<.035){x.set(1,0,0).applyQuaternion(spine.getWorldQuaternion(new THREE.Quaternion()));x.addScaledVector(y,-x.dot(y));if(x.length()<.3){x.set(0,0,1);x.addScaledVector(y,-x.dot(y))}}
+ x.normalize();if(R.hx&&R.hx.dot(x)<-.2)x.negate();if(R.hx){x.lerpVectors(R.hx,x,.35);x.addScaledVector(y,-x.dot(y)).normalize()}R.hx=x.clone();
+ const z=V().crossVectors(x,y);kbG.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+ ['L','R'].forEach(n=>{const A=arms[n],s=A.s,t=spine.worldToLocal(kbG.position.clone().addScaledVector(x,.045*s)),w0=wp(A.hand,V());
+  if(spine.worldToLocal(w0).distanceTo(t)<.018)return;const kc=IKM[n];if(R.ikh[n])IKM[n]=R.ikh[n];
+  const q=solveArm(n,s,[t.x,t.y,t.z],{a:p['a'+n]||0,s:p['s'+n]||0,r:p['r'+n]||0,e:p['e'+n]||0},true,true);R.ikh[n]=IKM[n];if(kc)IKM[n]=kc;else delete IKM[n];
+  A.ab.rotation.z=s*q[0]*D2R;A.fl.rotation.x=-q[1]*D2R;A.tw.rotation.y=s*q[2]*D2R;A.el.rotation.x=-q[3]*D2R});fig.updateMatrixWorld(true)}
+/* qué hace cada mano en este cuadro: agarra, apoya la palma o va suelta */
+let handT={L:.2,R:.2};
+function drawAthlete(snap){const A=R.ath;if(!A||!cur)return;holdHandle();const cfg=cur.cfg,p=R.lastP||{},H={L:null,R:null},V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const has=n=>p.kb===n||p.kb==='both',t={L:.22,R:.22};
+ ['L','R'].forEach(n=>{
+  if(has(n)&&R.kbG.visible){t[n]=1;if(cfg.kbHold==='bell'){t[n]=.35;return}
+   const inv=horns(p);H[n]={axis:(inv?V(n==='L'?-.35:.35,1,0):V(1,0,0)).applyQuaternion(R.kbG.quaternion)};return}
+  const g=R.dyn.gax;if(g){t[n]=1;const a=g[n]||g;H[n]={axis:a.isVector3?a:V(0,0,1)};return}
+  if(cfg.mach==='door'){t[n]=0;H[n]={flat:[V(0,0,1),V(n==='L'?-.15:.15,1,0)]};return}
+  if(cfg.hands){const el=wp(R.arms[n].el,V()),h=wp(R.arms[n].hand,V()),d=h.clone().sub(el).normalize();
+   if(d.y<-.25&&h.y<.2){t[n]=0;const f=V(0,1,0).applyQuaternion(R.spine.getWorldQuaternion(new THREE.Quaternion()));if(cfg.mach==='wall')f.set(0,0,-1);f.y=0;if(f.lengthSq()<.01)f.set(0,0,1);f.normalize();H[n]={flat:[V(0,-1,0),f]}}else t[n]=.75}
+ });
+ A.update(H,{tilt:cfg.seat||cfg.back?.15:cfg.floor?.2:cfg.mach==='lsit'?0:.38,fwL:p.fwL,fwR:p.fwR,});
+ ['L','R'].forEach(n=>A.setHand(n,t[n],snap));A.U.pulse.value=.62+.2*Math.sin(performance.now()/420)}
 
 let R=null;
 function initR(){
@@ -817,26 +1071,50 @@ function initR(){
  // fondo degradado de estudio
  const bgc=document.createElement('canvas');bgc.width=8;bgc.height=256;const gx=bgc.getContext('2d');const gr=gx.createLinearGradient(0,0,0,256);
  gr.addColorStop(0,'#2a3446');gr.addColorStop(.5,'#0d1117');gr.addColorStop(1,'#060708');gx.fillStyle=gr;gx.fillRect(0,0,8,256);
- const bgt=new THREE.CanvasTexture(bgc);bgt.encoding=THREE.sRGBEncoding;scene.background=bgt;scene.fog=new THREE.Fog(0x0b0e13,7,16);
+ const bgt=new THREE.CanvasTexture(bgc);bgt.encoding=THREE.sRGBEncoding;scene.background=bgt;scene.fog=new THREE.Fog(0x0b0e13,6,13);
  const camera=new THREE.PerspectiveCamera(36,1,.05,60);
  // reflejos de estudio (softboxes) como en el garaje de APEX
  const pm=new THREE.PMREMGenerator(renderer),env=new THREE.Scene();
  env.add(new THREE.Mesh(new THREE.BoxGeometry(12,7,12),new THREE.MeshBasicMaterial({color:0x0e1218,side:THREE.BackSide})));
  const panel=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,1,0);env.add(m)};
- panel(3.2,1.1,0,3.4,.6,0xffffff,1.6);panel(1.4,3.6,5.5,1.6,2,0xfff0d8,2.4);panel(1.4,3.6,-5.5,1.6,-1,0x9cc4ff,1.5);panel(4,.5,0,1.1,-5.8,0xf2b705,2.2);panel(3,.4,0,.25,5.8,0xffffff,.8);
+ panel(3.2,1.1,0,3.4,.6,0xffffff,1.6);panel(1.4,3.6,5.5,1.6,2,0xfff0d8,2.4);panel(1.4,3.6,-5.5,1.6,-1,0x9cc4ff,1.5);panel(4,.5,0,1.1,-5.8,0xffd27a,1.6);panel(3,.4,0,.25,5.8,0xffffff,.8);
  scene.environment=pm.fromScene(env,.035).texture;pm.dispose();
- scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1612,.28));
+ scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a241c,.34));
  const key=new THREE.DirectionalLight(0xfff4e6,2.1);key.position.set(2.2,4.6,3);key.castShadow=true;
- key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2.6,right:2.6,top:2.6,bottom:-2.6,near:.5,far:12});key.shadow.bias=-.0012;key.shadow.radius=4;scene.add(key);
- const rim=new THREE.DirectionalLight(0xf2b705,1.0);rim.position.set(-2.6,2.4,-3.4);scene.add(rim);
+ key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2.6,right:2.6,top:2.6,bottom:-2.6,near:.5,far:12});key.shadow.bias=-.0012;key.shadow.radius=4;scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffdca8,.75);rim.position.set(-2.6,2.4,-3.4);scene.add(rim);
  const back=new THREE.DirectionalLight(0xdfe9ff,1.1);back.position.set(1.5,3,-4.5);scene.add(back);
  const fill=new THREE.DirectionalLight(0x6fb0ff,.55);fill.position.set(-3,1.4,2.5);scene.add(fill);
- // piso + plataforma giratoria con aro de luz
- const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x07080a,roughness:.95,metalness:0,envMapIntensity:.1}));
+ // ===== gimnasio de fondo (pintado en lienzo y desenfocado, casi no cuesta rendimiento) =====
+ const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+ const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ const wallC=cnv(2048,512),wx=wallC.getContext('2d');{
+  const src=cnv(2048,512),c=src.getContext('2d');let gr2=c.createLinearGradient(0,0,0,512);gr2.addColorStop(0,'#0b0e13');gr2.addColorStop(.35,'#1b222c');gr2.addColorStop(.8,'#151a21');gr2.addColorStop(1,'#12161c');c.fillStyle=gr2;c.fillRect(0,0,2048,512);
+  for(let i=0;i<16;i++){c.fillStyle=i%2?'rgba(255,255,255,.018)':'rgba(0,0,0,.12)';c.fillRect(i*128,0,126,512)}
+  // tiras de luz
+  c.fillStyle='#fff3da';c.fillRect(0,96,2048,5);c.fillStyle='#f2b705';for(let i=0;i<8;i++)c.fillRect(i*256+122,120,6,250);
+  c.fillStyle='rgba(120,170,235,.9)';for(let i=0;i<4;i++)c.fillRect(i*512+250,70,150,10);
+  // espejos
+  for(let i=0;i<4;i++){const g1=c.createLinearGradient(i*512+10,0,i*512+230,0);g1.addColorStop(0,'#2b3644');g1.addColorStop(.5,'#3d4c5e');g1.addColorStop(1,'#26303c');c.fillStyle=g1;c.fillRect(i*512+140,170,220,190)}
+  // racks de mancuernas, jaulas y discos
+  for(let k=0;k<4;k++){const X=k*512;
+   c.fillStyle='#07090c';for(let r=0;r<3;r++){c.fillRect(X+150,300+r*48,210,8);for(let i=0;i<9;i++){c.fillStyle='#0b0d11';const x=X+162+i*23;c.beginPath();c.arc(x,292+r*48,9,0,7);c.arc(x+11,292+r*48,9,0,7);c.fill();c.fillStyle='rgba(200,215,235,.35)';c.fillRect(x-3,284+r*48,14,2)}c.fillStyle='#07090c'}
+   c.fillStyle='#0a0c10';[390,398,478,486].forEach(x=>c.fillRect(X+x,150,7,300));c.fillRect(X+388,150,108,8);c.fillStyle='#aeb7c2';c.fillRect(X+366,262,152,4);
+   [['#9c2020',368],['#1d5fa8',376],['#9c2020',508],['#1d5fa8',500]].forEach(([q,x])=>{c.fillStyle=q;c.fillRect(X+x,226,7,76)});
+   ['#3a3f47','#2b2f36','#8a6a10','#23272d'].forEach((q,i)=>{c.fillStyle=q;c.beginPath();c.arc(X+40+i*22,430-i*3,24-i*2,0,7);c.fill();c.fillStyle='#0b0d10';c.beginPath();c.arc(X+40+i*22,430-i*3,6,0,7);c.fill()})}
+  try{wx.filter='blur(5px)'}catch(e){}wx.drawImage(src,0,0);try{wx.filter='blur(16px)'}catch(e){}wx.globalCompositeOperation='lighter';wx.globalAlpha=.45;wx.drawImage(src,0,0);wx.filter='none';wx.globalAlpha=1;wx.globalCompositeOperation='source-over';
+  const sh=wx.createLinearGradient(0,430,0,512);sh.addColorStop(0,'rgba(8,10,13,0)');sh.addColorStop(1,'rgba(14,17,22,.9)');wx.fillStyle=sh;wx.fillRect(0,430,2048,82)}
+ const wallT=new THREE.CanvasTexture(wallC);wallT.encoding=THREE.sRGBEncoding;wallT.wrapS=THREE.RepeatWrapping;wallT.repeat.set(2,1);
+ const wall=new THREE.Mesh(new THREE.CylinderGeometry(9,9,5.4,72,1,true),new THREE.MeshBasicMaterial({map:wallT,side:THREE.BackSide,fog:false,color:0xffffff}));wall.position.y=2.62;scene.add(wall);
+ // caucho con motas
+ const rub=(n,bg,k)=>{const c=cnv(512,512),x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,512,512);for(let i=0;i<n;i++){const v=rnd();x.fillStyle=v<.7?`rgba(150,160,172,${.10+.35*rnd()})`:v<.9?`rgba(242,183,5,${.15+.3*rnd()})`:`rgba(90,140,220,${.2+.3*rnd()})`;const r=.4+rnd()*k;x.beginPath();x.ellipse(rnd()*512,rnd()*512,r,r*(.5+rnd()*.5),rnd()*3,0,7);x.fill()}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return [t,x,c]};
+ const [flT,flx]=rub(2600,'#20242b',1.5);flx.strokeStyle='rgba(0,0,0,.7)';flx.lineWidth=3;flx.strokeRect(0,0,512,512);flT.repeat.set(16,16);flT.needsUpdate=true;
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshLambertMaterial({map:flT,color:0xffffff}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-.07;floor.receiveShadow=true;scene.add(floor);
- const grid=new THREE.GridHelper(16,64,0x171c22,0x0f1216);grid.position.y=-.068;scene.add(grid);
- const pod=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.5,.07,96),new THREE.MeshStandardMaterial({color:0x0e1115,roughness:.72,metalness:.25,envMapIntensity:.25}));
- pod.position.y=-.035;pod.receiveShadow=true;scene.add(pod);
+ const [pdT]=rub(1500,'#15181c',1.3);pdT.repeat.set(.5,.5);pdT.offset.set(.5,.5);
+ const pod=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.47,.07,96),[new THREE.MeshStandardMaterial({color:0x101317,roughness:.5,metalness:.4}),new THREE.MeshStandardMaterial({map:pdT,roughness:.8,envMapIntensity:.25}),new THREE.MeshStandardMaterial({color:0x101317})]);
+ pdT.repeat.set(2.4,2.4);pod.position.y=-.035;pod.receiveShadow=true;scene.add(pod);
  const ringM=new THREE.MeshBasicMaterial({color:0xf2b705,transparent:true,opacity:.85});
  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.425,.007,8,160),ringM);ring.rotation.x=Math.PI/2;ring.position.y=0;scene.add(ring);
  const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.5,.004,6,160),new THREE.MeshBasicMaterial({color:0x4fa3ff,transparent:true,opacity:.6}));ring2.rotation.x=Math.PI/2;ring2.position.y=-.07;scene.add(ring2);
@@ -860,7 +1138,7 @@ function initR(){
   dark:new THREE.MeshStandardMaterial({color:0x2b3037,metalness:.6,roughness:.4}),
   joint:new THREE.MeshStandardMaterial({color:0x4fa3ff,emissive:0x0d2a4a,metalness:.4,roughness:.3}),
   visor:new THREE.MeshStandardMaterial({color:0xf2b705,emissive:0xb08000,emissiveIntensity:.9,roughness:.2}),
-  kb:new THREE.MeshPhysicalMaterial({color:0xf2b705,metalness:.1,roughness:.45,clearcoat:.35,clearcoatRoughness:.35,envMapIntensity:.6}),
+  kb:new THREE.MeshPhysicalMaterial({color:0xe0a400,metalness:.15,roughness:.5,clearcoat:.4,clearcoatRoughness:.3,envMapIntensity:.55}),
   kbH:new THREE.MeshStandardMaterial({color:0x2a2a2a,metalness:.85,roughness:.28}),
   mach:new THREE.MeshPhysicalMaterial({color:0x8d949c,metalness:.55,roughness:.34,clearcoat:1,clearcoatRoughness:.14}),
   pad:new THREE.MeshPhysicalMaterial({color:0x17191c,metalness:0,roughness:.6,clearcoat:.15,clearcoatRoughness:.6,envMapIntensity:.5}),
@@ -918,12 +1196,12 @@ function initR(){
   const ab=new THREE.Group(),fl=new THREE.Group(),tw=new THREE.Group();sh.add(ab);ab.add(fl);fl.add(tw);
   const up=bone(.29);tw.add(up.g);
   const el=new THREE.Group();up.end.add(el);
-  const fo=bone(.27);el.add(fo.g);
+  const fo=bone(.31);el.add(fo.g);const palmN=new THREE.Group();palmN.position.y=-.262;fo.g.add(palmN);
   // mano: palma, dedos y pulgar
   const palm=mesh(rbox(.032,.085,.08,.014),H.skin);palm.position.set(0,-.04,0);fo.end.add(palm);
   const fing=mesh(rbox(.028,.055,.072,.013),H.skin);fing.position.set(-.004*s,-.095,.006);fing.rotation.x=.25;fo.end.add(fing);
   const th=mesh(new THREE.CylinderGeometry(.013,.012,.055,10),H.skin);th.position.set(-.012*s,-.035,.042);th.rotation.set(-.5,0,.3*s);fo.end.add(th);
-  arms[n]={ab,fl,tw,el,hand:fo.end,s,up:tw,fo:el,sh};
+  arms[n]={ab,fl,tw,el,hand:fo.end,palm:palmN,s,up:tw,fo:el,sh};
   const hp=new THREE.Group();hp.position.set(.095*s,-.03,0);root.add(hp);
   const hab=new THREE.Group(),hfl=new THREE.Group();hp.add(hab);hab.add(hfl);
   const tl=bone(.44);hfl.add(tl.g);
@@ -935,7 +1213,7 @@ function initR(){
   blob(H.shoe,0,-.035,.17,.05,.035,.04,an);
   const sole=mesh(new THREE.BoxGeometry(.106,.022,.27),H.sole);sole.position.set(0,-.068,.065);an.add(sole);
   const heel=new THREE.Group();heel.position.set(0,-.075,-.06);an.add(heel);
-  const toe=new THREE.Group();toe.position.set(0,-.075,.19);an.add(toe);
+  const toe=new THREE.Group();toe.position.set(0,-.075,.135);an.add(toe);
   legs[n]={hab,hfl,kn,an,heel,toe,knee:tl.end,s,th:hfl,sh:kn,hp};
  });
  // ---- brazos y piernas de una sola pieza con esqueleto (piel que se dobla sin juntas) ----
@@ -969,22 +1247,26 @@ function initR(){
  // perfil: [y, radio, desplazamiento adelante(+)/atrás(-), achatado lateral]
  const ARM=[[.05,.03,0],[.025,.055,0],[-.02,.059,0],[-.07,.056,.002],[-.115,.053,.004],[-.15,.051,.007,.95],[-.21,.047,.005,.95],[-.27,.044,0,.93],[-.31,.046,.002,.92],[-.36,.047,.003,.9],[-.44,.039,0,.86],[-.52,.03,0,.8],[-.565,.025,0,.8]];
  const LEG=[[.06,.06,0],[.02,.098,0],[-.05,.1,.006],[-.12,.094,.01],[-.2,.086,.012],[-.25,.081,.013],[-.35,.069,.008],[-.44,.058,.006],[-.5,.055,-.006],[-.58,.059,-.02],[-.68,.05,-.012],[-.8,.04,-.002],[-.875,.037,0]];
- ['L','R'].forEach(n=>{
+ const HASA=!!window.ATLETA;if(!HASA)['L','R'].forEach(n=>{
   skinTube(arms[n].sh,arms[n].up,arms[n].fo,-.29,ARM,.07,{cloth:shirtS,split:-.125,hem:.003,ancMax:.12,anc1:.05,anc0:-.04});
   blob(skinMat.clone(),0,.0,-.006,.042,.042,.042,arms[n].el).material.skinning=false;blob(skinMat.clone(),0,0,.01,.056,.056,.056,legs[n].kn).material.skinning=false;
   skinTube(legs[n].hp,legs[n].th,legs[n].sh,-.44,LEG,.06,{cloth:shortsS,split:-.235,hem:.008,ancMax:.4,anc1:.06,anc0:-.05})});
+ let ath=null;if(HASA){fig.traverse(o=>{if(o.isMesh)o.visible=false})}
  // kettlebell (origen = agarre)
  const kbG=new THREE.Group();
- const bell=mesh(new THREE.SphereGeometry(.1,24,18),M.kb);bell.scale.y=.92;bell.position.y=-.15;kbG.add(bell);
- const base=mesh(new THREE.CylinderGeometry(.065,.065,.02,20),M.kbH);base.position.y=-.24;kbG.add(base);
- const hd=mesh(new THREE.TorusGeometry(.06,.013,10,28,Math.PI*1.25),M.kbH);hd.rotation.z=-Math.PI*.125;hd.position.y=-.05;kbG.add(hd);
- [-1,1].forEach(s=>{const p=mesh(new THREE.CylinderGeometry(.013,.013,.05,8),M.kbH);p.position.set(.057*s,-.075,0);kbG.add(p)});
+const KP=[[0,-.246],[.058,-.246],[.066,-.242],[.082,-.222],[.096,-.192],[.101,-.16],[.096,-.127],[.082,-.1],[.062,-.082],[.04,-.074],[0,-.071]].map(a=>new THREE.Vector2(a[0],a[1]));
+ const KC=new THREE.SplineCurve(KP.slice(1,-1)).getPoints(28);KC.unshift(KP[0]);KC.push(KP[KP.length-1]);
+ const bell=mesh(new THREE.LatheGeometry(KC,44),M.kb);kbG.add(bell);
+ const band=mesh(new THREE.CylinderGeometry(.1016,.1016,.018,44,1,true),M.kbH);band.position.y=-.16;kbG.add(band);
+ const hc=new THREE.CatmullRomCurve3([[-.046,-.098],[-.063,-.06],[-.068,-.03],[-.058,-.006],[-.03,0],[0,.001],[.03,0],[.058,-.006],[.068,-.03],[.063,-.06],[.046,-.098]].map(a=>new THREE.Vector3(a[0],a[1],0)));
+ kbG.add(mesh(new THREE.TubeGeometry(hc,48,.0145,14),M.kbH));
  scene.add(kbG);
  const props=new THREE.Group();scene.add(props);
  const dyn={};
  const lin=m=>{if(m&&m.color&&!m.userData.lin){m.color.convertSRGBToLinear();m.userData.lin=1}};
  Object.values(M).forEach(lin);scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(lin)});
- R={renderer,scene,camera,fig,root,spine,headG,arms,legs,kbG,props,M,mesh,spTop,headBack,pelM,dyn,ring:ringM,contact,trail,trP,trC,TN};
+ if(HASA)ath=buildAthlete(window.ATLETA,scene,{root,spine,headG,arms,legs,fig});
+ R={ath,renderer,scene,camera,fig,root,spine,headG,arms,legs,kbG,props,M,mesh,spTop,headBack,pelM,dyn,ring:ringM,contact,trail,trP,trC,TN};
  return R;
 }
 
@@ -1139,6 +1421,20 @@ function buildProps(cfg){
    roller(.34,.055,0,am.y+.06,am.z+.06);roller(.34,.055,0,km.y-.08,km.z-.02);tube(hi,V(0,km.y-.08,km.z-.02),.035);tube(V(0,km.y-.08,km.z-.02),V(0,am.y+.06,am.z+.06),.03)};
   dyn.anim=()=>{if(!dyn.inited){dyn.init();dyn.inited=1}};
  }
+ if(t==='lm'){ // barra olímpica anclada al piso
+  const A=V(...cfg.lm.a),sg=A.z>0?1:-1,hm=cfg.lm.hands;
+  block(.34,.03,.34,A.x,.015,A.z,M.pad,.01);const cup=dynTube(.036);block(.1,.05,.1,A.x,.045,A.z,M.mach,.012);
+  const shaft=dynTube(.0145,M.steel),sleeve=dynTube(.025,M.steel),collar=dynTube(.037,M.steel);
+  const pg=add(new THREE.Group()),gm=new THREE.MeshPhysicalMaterial({color:0x0b4d26,roughness:.6,envMapIntensity:.5});
+  const d1=mesh(new THREE.CylinderGeometry(.18,.18,.05,40),gm),d2=mesh(new THREE.CylinderGeometry(.115,.115,.054,32),M.plateM),d3=mesh(new THREE.CylinderGeometry(.05,.05,.06,24),M.steel);pg.add(d1,d2,d3);
+  const vg=hm==='V'?[dynTube(.014,M.pad),dynTube(.014,M.pad)]:null,LEN=2.2,UP=V(0,1,0);
+  dyn.anim=()=>{const pl=n=>W(arms()[n].hand);let G=hm==='L'?pl('L'):pl('L').add(pl('R')).multiplyScalar(.5);
+   if(hm==='V')G.y+=.05;
+   const d=G.clone().sub(A).normalize();dyn.gax.copy(d);const at=l=>A.clone().addScaledVector(d,l);
+   between(cup,A,at(.24));between(shaft,A,at(1.79));between(collar,at(1.765),at(1.79));between(sleeve,at(1.785),at(LEN));
+   pg.position.copy(at(hm==='V'?2.08:1.818));pg.quaternion.setFromUnitVectors(UP,d);
+   if(vg)['L','R'].forEach((n,i)=>{const h=pl(n),o=d.clone().multiplyScalar(.07);between(vg[i],h.clone().sub(o),h.clone().add(o))})};
+ }
  if(t==='door'){block(2.2,2.3,.12,0,1.15,.62,M.stack,.02);block(2.2,.1,.03,0,.05,.55,M.mach,.01);block(1.6,.02,.6,0,.01,.62,M.mach,.01)}
  if(t==='wall'){dyn.anim=()=>{if(dyn.inited)return;dyn.inited=1;let z=-9;[R.legs.L.heel,R.legs.R.heel,R.pelM,R.spTop].forEach(o=>{z=Math.max(z,W(o).z)});
   block(1.8,2.4,.1,0,1.2,z+.1,M.stack,.02);block(1.8,.12,.06,0,.06,z+.02,M.mach,.01)}}
@@ -1150,6 +1446,7 @@ function buildProps(cfg){
   [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>tube(V(x+a*.15,0,.02+b*.15),V(x+a*.15,.43,.02+b*.15),.016));
   block(.04,.42,.34,x+sd*.17,.68,.02,M.mach,.012)})}
  if(t==='calf'){block(.7,.08,.32,0,.04,.02,M.mach);[-1,1].forEach(sd=>tube(V(sd*.4,0,.35),V(sd*.4,1.05,.35),.035));tube(V(-.42,1.05,.35),V(.42,1.05,.35),.025,M.steel)}
+ const X=V(1,0,0),Y=V(0,1,0),Zz=V(0,0,1);dyn.gax={chest:Y,row:Y,latm:X,rower:X,bike:X,airbike:Y,glute:X,abm:Y,dips:Zz,calf:X,stairs:Zz}[t]||null;if(t==='lm')dyn.gax=Zz.clone();
  if(cfg.plate){dyn.plate=add(new THREE.Group());const pl=mesh(rbox(.6,.52,.05,.03),M.mach);dyn.plate.add(pl);
   [-1,1].forEach(sd=>{const h=mesh(new THREE.CylinderGeometry(.022,.022,.2,12),M.steel);h.rotation.z=Math.PI/2;h.position.set(sd*.4,-.1,-.08);dyn.plate.add(h);
    for(let i=0;i<2;i++){const d=mesh(new THREE.CylinderGeometry(.18-.03*i,.18-.03*i,.03,26),M.plateM);d.rotation.z=Math.PI/2;d.position.set(sd*(.36+.035*i),-.1,-.08);dyn.plate.add(d)}});
@@ -1158,6 +1455,7 @@ function buildProps(cfg){
 }
 
 function applyPose(p,cfg){
+ R.lastP=p;
  const {root,spine,headG,arms,legs,fig,kbG}=R;
  const g=k=>p[k]||0;
  root.position.set(0,0,0);
@@ -1173,7 +1471,7 @@ function applyPose(p,cfg){
  if(p.ikWL||p.ikWR){fig.updateMatrixWorld(true);['L','R'].forEach(n=>{const W=p['ikW'+n];if(W){const v=spine.worldToLocal(new THREE.Vector3(W[0],W[1],W[2]));p['ik'+n]=[v.x,v.y,v.z]}})}
  if(p.kb==='both'&&!p.ik2&&!p.ikL&&!p.ikR){const hl=fkHand(1,g('aL')*D2R,g('sL')*D2R,g('rL')*D2R,g('eL')*D2R),hr=fkHand(-1,g('aR')*D2R,g('sR')*D2R,g('rR')*D2R,g('eR')*D2R);p.ik2=[(hl[0]+hr[0])/2,(hl[1]+hr[1])/2,(hl[2]+hr[2])/2];p.w_ik2=1}
  ['L','R'].forEach(n=>{const A=arms[n],L=legs[n],s=A.s;
-  let T=p['ik'+n],w=p['w_ik'+n];if(!T&&p.ik2){T=[p.ik2[0]+(p._hs||.075)*s,p.ik2[1],p.ik2[2]];w=p.w_ik2}
+  let T=p['ik'+n],w=p['w_ik'+n];if(!T&&p.ik2){T=[p.ik2[0]+(p._hs||(horns(p)?.07:.045))*s,p.ik2[1],p.ik2[2]];w=p.w_ik2}
   if(w===undefined)w=1;
   const hn={a:g('a'+n),s:g('s'+n),r:g('r'+n),e:g('e'+n)},kbh=p.kb===n;
   if(T){const q=solveArm(n,s,T,hn,kbh);['a','s','r','e'].forEach((c,j)=>{p[c+n]=hn[c]+(q[j]-hn[c])*w})}
@@ -1188,7 +1486,7 @@ function applyPose(p,cfg){
  else{
   fig.updateMatrixWorld(true);
   let minY=1e9;const pts=[];
-  ['L','R'].forEach(n=>{pts.push(legs[n].heel,legs[n].toe,legs[n].knee);if(cfg.hands||cfg.floor)pts.push(arms[n].hand,arms[n].el)});
+  ['L','R'].forEach(n=>{pts.push(legs[n].heel,legs[n].toe,legs[n].knee);if(cfg.hands||cfg.floor)pts.push(p.kb===n||p.kb==='both'?arms[n].hand:arms[n].palm,arms[n].el)});
   if(cfg.back)pts.push(R.spTop,R.headBack,R.pelM);
   pts.forEach(o=>{minY=Math.min(minY,wp(o,v1).y)});
   if(p.kb&&p.kb!=='none'&&(!cfg.floor||cfg.kbGround)){const hy=p.kb==='both'?(wp(arms.L.hand,v1).y+wp(arms.R.hand,v2).y)/2:wp(arms[p.kb].hand,v1).y;minY=Math.min(minY,hy-.245*Math.cos(g('kbRot')*D2R))}
@@ -1241,7 +1539,7 @@ function rotArm(v,sd,a,f,r){let [x,y,z]=v,t,c,n;
  t=-f;c=Math.cos(t);n=Math.sin(t);[y,z]=[y*c-z*n,y*n+z*c];
  t=sd*a;c=Math.cos(t);n=Math.sin(t);[x,y]=[x*c-y*n,x*n+y*c];
  return [x+SHX*sd,y+SHY,z]}
-function fkHand(sd,a,f,r,e){return rotArm([0,-.29-.27*Math.cos(e),.27*Math.sin(e)],sd,a,f,r)}
+function fkHand(sd,a,f,r,e){return rotArm([0,-.29-.31*Math.cos(e),.31*Math.sin(e)],sd,a,f,r)}
 const TPROF=[[0,.128],[.06,.134],[.14,.13],[.24,.142],[.33,.172],[.4,.19],[.45,.192],[.5,.165],[.54,.07]];
 function torsoR(y){if(y<=0)return .17;if(y>=.54)return 0;for(let i=1;i<TPROF.length;i++)if(y<=TPROF[i][0]){const[a,ra]=TPROF[i-1],[b,rb]=TPROF[i];return ra+(rb-ra)*(y-a)/(b-a)}return 0}
 function penPt(x,y,z,m){let pen=0;
@@ -1250,12 +1548,13 @@ function penPt(x,y,z,m){let pen=0;
  const dn=Math.hypot(x/(.05+m),z/(.05+m));if(y>.5&&y<.62&&dn<1)pen+=(1-dn)**2;
  return pen}
 function penArm(sd,q,kb){const[a,f,r,e]=q,ce=Math.cos(e),se=Math.sin(e);
- const P=[[[0,-.2,0],.034],[[0,-.29,0],.04],[[0,-.29-.135*ce,.135*se],.04],[[0,-.29-.3*ce,.3*se],.035]];
+ const P=[[[0,-.2,0],.034],[[0,-.29,0],.04],[[0,-.29-.15*ce,.15*se],.045],[[0,-.29-.32*ce,.32*se],.04]];
  let pen=0,h=null;P.forEach(([v,m],i)=>{const w=rotArm(v,sd,a,f,r);if(i===3)h=w;pen+=penPt(w[0],w[1],w[2],m)});
  if(kb){pen+=penPt(h[0],h[1]-.14,h[2],.085)}
  return pen}
 const IKM={};
-function solveArm(n,sd,T,h,kb){
+const HOPE={L:0,R:0};
+function solveArm(n,sd,T,h,kb,fast){
  const h0=[h.a,h.s,h.r,h.e].map(x=>x*D2R);
  if(!T&&penArm(sd,h0,kb)<1e-7)return null;
  const W=T?.0012:.4;
@@ -1268,7 +1567,7 @@ function solveArm(n,sd,T,h,kb){
   return [q,cq]};
  let [q,cq]=run((T&&IKM[n]||h0));
  if(T){const miss=()=>{const p=fkHand(sd,q[0],q[1],q[2],q[3]);return Math.hypot(p[0]-T[0],p[1]-T[1],p[2]-T[2])};
-  if(miss()>.025){for(const sdg of [h0,[80,100,120,140],[60,150,90,125],[100,80,150,145],[-20,90,0,120]]){const s0=sdg===h0?h0:sdg.map(x=>x*D2R);const [q2,c2]=run(s0);if(c2<cq){q=q2;cq=c2}}}}
+  if(HOPE[n]>0)HOPE[n]--;else if(!fast&&miss()>.025){for(const sdg of [h0,[80,100,120,140],[60,150,90,125],[100,80,150,145],[-20,90,0,120]]){const s0=sdg===h0?h0:sdg.map(x=>x*D2R);const [q2,c2]=run(s0);if(c2<cq){q=q2;cq=c2}}if(miss()>.025)HOPE[n]=14}}
  if(T)IKM[n]=q;return q.map(x=>x/D2R)}
 const STACKLOAD={
  pressPecho:(p,g)=>(96-g('eL'))/92, remo:(p,g)=>g('eL')/108, extension:(p,g)=>(94-g('kL'))/90, curlFemoral:(p,g)=>(g('kL')-6)/98,
@@ -1280,6 +1579,11 @@ function holdGen(T,A,B,td,tu,tr){return t=>{const u=t<td?sst(t/td):t<T-tu?1:1-ss
  new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{const a=k in A?A[k]:B[k],b=k in B?B[k]:A[k];
   if(Array.isArray(a))o[k]=a.map((x,j)=>x+(b[j]-x)*u);else if(typeof a==='number')o[k]=a+(b-a)*u;else o[k]=u<.5?a:b});
  if(tr&&u>.98){const f=Math.min(1,(t-td)/(T-td-tu));for(const k in tr)o[k]=(o[k]||0)+tr[k]*(.4+f)*Math.sin(t*(31+k.length*7))}return o}}
+// landmine: z de la mano sobre la esfera de radio L alrededor del anclaje
+const LMP=[.12,.06,1.4];
+function lmZ(A,x,y,L){return A[2]-Math.sqrt(Math.max(0,L*L-(y-A[1])**2-(x-A[0])**2))}
+// ¿las manos van en los cuernos del asa (pesa al pecho o invertida)?
+function horns(p){const r=((p.kbRot||0)%360+360)%360;return p.kb==='both'&&(Math.abs(r-180)<50||(p.eL||0)>98)}
 function rotY(v,deg){const c=Math.cos(deg*D2R),n=Math.sin(deg*D2R);return [v[0]*c-v[2]*n,v[1],v[0]*n+v[2]*c]}
 function haloArms(q){const th=q*Math.PI*2,b=(1-Math.cos(th))/2,sd=Math.sin(th);
  return {ik2:[-sd*.22,.62+.075*Math.abs(sd)+.02*b,Math.cos(th)*.205-.012],_hs:.065-.02*b,
@@ -1326,7 +1630,7 @@ function fitCam(snap){
   let ok=true,ymin=9,ymax=-9;for(const p of pts){const v=p.clone().project(cam);if(Math.abs(v.x)>.94||v.z>1){ok=false;break}ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y)}
   if(ok&&(ymax-ymin)>(top-bot))ok=false;
   if(ok)hi=camD;else lo=camD}
- camDT=hi;
+ if(cur.cfg.mach!=='lm')hi*=.92;camDT=hi;
  // centrar verticalmente dentro de la zona libre de textos
  camD=hi;frameCam();cam.updateMatrixWorld();let ymin=9,ymax=-9;pts.forEach(p=>{const v=p.clone().project(cam);ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y)});
  const shift=((ymin+ymax)/2-(top+bot)/2)*Math.tan(cam.fov*D2R/2)*hi;
@@ -1336,13 +1640,14 @@ function fitCam(snap){
 function mount(el,full){initR();host=el;isFull=full;el.prepend(R.renderer.domElement);R.renderer.domElement.style.touchAction=full?'none':'pan-y';resize();start3D()}
 function start3D(){if(!raf){last=0;raf=requestAnimationFrame(loop)}}
 function stop3D(){if(raf)cancelAnimationFrame(raf);raf=null}
+let pfN=0,pfS=0,pfR=0;function perfTick(ms){if(ms<=0||ms>250)return;pfS+=ms;if(++pfN<50)return;const a=pfS/pfN;pfN=pfS=0;if(a>30&&pfR<3){pfR++;const r=R.renderer;r.setPixelRatio(Math.max(1,r.getPixelRatio()*.8));if(pfR===2)r.shadowMap.type=THREE.PCFShadowMap;resize()}}
 function loop(ts){
  raf=requestAnimationFrame(loop);
  if(!cur||!host)return;
- const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ const raw=ts-(last||ts),dt=Math.min(.05,raw/1000);last=ts;perfTick(raw);
  if(playing)tAnim+=dt*speed;
  applyPose(sample(cur.cfg,tAnim),cur.cfg);
- R.ring.opacity=.65+.25*Math.sin(ts/650);updFx(playing?dt*speed:0);
+ R.ring.opacity=.65+.25*Math.sin(ts/650);updFx(playing?dt*speed:0);drawAthlete();
  if(camTT){camD+=(camDT-camD)*.12;camT.lerp(camTT,.12)}
  frameCam();R.renderer.render(R.scene,R.camera);
 }
@@ -1371,8 +1676,8 @@ function updFx(dt){const {legs,spTop,contact,kbG,trP,trC,TN,trail}=R;kbPhysics(d
  trail.geometry.attributes.position.needsUpdate=true;trail.geometry.attributes.color.needsUpdate=true}
 function set3D(id){trailInit=false;pend=null;
  const cfg=ANIM[id];if(!cfg||!R)return;
- cur={id,cfg};for(const k in IKM)delete IKM[k];buildProps(cfg);tAnim=0;
- camYaw=cfg.camYaw!=null?cfg.camYaw:cfg.floor?40:35;camEl=cfg.floor?40:30;
+ cur={id,cfg};for(const k in IKM)delete IKM[k];buildProps(cfg);tAnim=0;R.hx=null;R.ikh={};HOPE.L=HOPE.R=0;if(R.ath)R.ath.setMus(cfg.mus);
+ camYaw=cfg.camYaw!=null?cfg.camYaw:cfg.floor?40:35;camEl=cfg.camEl!=null?cfg.camEl:cfg.floor?34:21;
  camBox=null;resize();
  if(isFull)fillSheet();
 }
