@@ -1121,7 +1121,7 @@ function drawAthlete(snap){const A=R.ath;if(!A||!cur)return;kbCollide(snap);kbSm
   if(cfg.mach==='door'){t[n]=0;H[n]={flat:[V(0,0,1),V(n==='L'?-.15:.15,1,0)]};return}
   if(cfg.hands){const el=wp(R.arms[n].el,V()),h=wp(R.arms[n].hand,V()),d=h.clone().sub(el).normalize();
    if(d.y<-.25&&h.y<.2){t[n]=0;const f=V(0,1,0).applyQuaternion(R.spine.getWorldQuaternion(new THREE.Quaternion()));f.y=0;if(f.lengthSq()<.01)f.set(0,0,1);f.normalize();H[n]={flat:[V(0,-1,0),f]};return}else t[n]=.75}
-  H[n]={tw:natTwist(n)};
+  {const w=natTwist(n);if(cfg.mach==='lm')t[n]=.66;H[n]={tw:Math.sign(w)*Math.min(.45,Math.abs(w))}}
  });
  ['L','R'].forEach(n=>{if(H[n]&&!H[n].flat){H[n].nat=natTwist(n,H[n].rack);H[n].snap=snap}});
  ['L','R'].forEach(n=>{if(H[n]&&H[n].thumb){H[n].nat=natTwist(n,H[n].rack);seatHand(n,H[n],wp(R.arms[n].hand,V()),snap)}else GQ[n]=null});R.fig.updateMatrixWorld(true);
@@ -1535,7 +1535,7 @@ function buildProps(cfg){
   [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>tube(V(x+a*.15,0,.02+b*.15),V(x+a*.15,.43,.02+b*.15),.016));
   block(.04,.42,.34,x+sd*.17,.68,.02,M.mach,.012)})}
  if(t==='calf'){block(.7,.08,.27,0,.04,.17,M.mach);[-1,1].forEach(sd=>{tube(V(sd*.42,0,.42),V(sd*.42,1.14,.33),.032);tube(V(sd*.42,.02,.2),V(sd*.42,.02,.62),.03)});tube(V(-.44,1.14,.33),V(.44,1.14,.33),.02,M.steel)}
- const X=V(1,0,0),Y=V(0,1,0),Zz=V(0,0,1);dyn.gax={chest:Y,row:Y,latm:X,rower:X,bike:X,airbike:Y,glute:X,abm:Y,dips:Zz,calf:X,stairs:Zz,leg:Zz,press:Y}[t]||dyn.gax||null;if(t==='lm')dyn.gax=Zz.clone();
+ const X=V(1,0,0),Y=V(0,1,0),Zz=V(0,0,1);dyn.gax={chest:Y,row:Y,latm:X,rower:X,bike:X,airbike:Y,glute:X,abm:Y,dips:Zz,calf:X,stairs:Zz,leg:Zz,press:Y}[t]||dyn.gax||null;if(t==='lm'){dyn.gax=Zz.clone();if(cfg.lm.hands==='L')dyn.gfree=n=>n==='R'}
  if(cfg.plate){dyn.plate=add(new THREE.Group());const pl=mesh(rbox(.6,.52,.05,.03),M.mach);dyn.plate.add(pl);
   [-1,1].forEach(sd=>{const h=mesh(new THREE.CylinderGeometry(.022,.022,.2,12),M.steel);h.rotation.z=Math.PI/2;h.position.set(sd*.4,-.1,-.08);dyn.plate.add(h);
    for(let i=0;i<2;i++){const d=mesh(new THREE.CylinderGeometry(.18-.03*i,.18-.03*i,.03,26),M.plateM);d.rotation.z=Math.PI/2;d.position.set(sd*(.36+.035*i),-.1,-.08);dyn.plate.add(d)}});
@@ -1806,7 +1806,7 @@ const EJ={
  lmPress:{mach:'lm',lm:{a:[.12,.06,1.46],hands:'L'},fixed:[0,.78,-.5],camYaw:-48,camEl:14,mus:'Hombro, pecho, core, glúteos y cuádriceps',T:4,gen:t=>{
   const u=t<.4?0:t<1.3?sst((t-.4)/.9):t<1.8?1:t<3.5?1-sst((t-1.8)/1.7):0,y=1.165+.54*u+.05*Math.sin(Math.PI*u),x=.215-.02*u;
   return {ry:-.075+.095*u,rz:-.06+.16*u,ftR:[-.11,.075,-.16],ftL:[.12,.155,-1],fwL:56,sp:11+27*u,tw:13-31*u,nk:-10-14*u,hd:-4+12*u,
-   ikWL:[x,y,lmZ(LMP,x,y,2.06)],poL:[.16+.2*u,-1,.05-.25*u],sR:34-62*u,aR:9+6*u,eR:82-4*u}}},
+   ikWL:[x,y,lmZ(LMP,x,y,2.06)],poL:[.16+.2*u,-1,.05-.25*u],sR:26-42*u,aR:10+3*u,eR:84+16*u}}},
  uppercut:{kb:1,horn:1,T:2.8,mus:'Hombros, oblicuos y core',gen:t=>{
   // de la cadera de un lado al hombro contrario, girando cadera y tronco; luego al otro lado
   const h=t/1.4,sd=h<1?1:-1,q=h%1,tm=[0,.12,.52,.68,1],u=q<.12?0:q<.52?sst((q-.12)/.40):q<.66?1:1,back=q<.66?0:sst((q-.66)/.34);
