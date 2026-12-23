@@ -270,7 +270,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1px;marg
 <div class="spop" id="spop" hidden><div class="sph"><b>Sonido</b><button id="sx" aria-label="Cerrar">✕</button></div>
   <div class="spr"><button class="sbt" id="son">🔔 Encendido</button><button class="sbt y" id="stest">▶ Probar</button></div>
   <label class="spl">Volumen de la app<input type="range" id="svol" min="10" max="100" step="5" value="100"></label>
-  <p>¿Se oye bajo con audífonos? El celular guarda un volumen distinto para cada audífono. Toca <b>Probar</b> y sube el volumen con los botones del celular mientras suena.</p></div>
+  <p><b>¿No suena o suena bajo en los audífonos?</b> Mira en el Bluetooth que digan «conectado», toca <b>Probar</b> y sube el volumen con los botones del celular mientras suena. Si también están unidos a otro equipo (PC, tablet), pausa lo que esté sonando allá.</p></div>
 <div class="timer"><div class="tin">
   <div class="tclock" id="tc">1:00</div>
   <div class="tlbl">Descanso entre series<br>Elige el tiempo al terminar cada serie</div>
@@ -462,7 +462,14 @@ function sndInit(){if(sndUrl)return;try{const bl=(n,l)=>wav(l+(n-1)*.3+2,t=>{let
   for(const k in sndUrl){const a=new Audio();a.preload='auto';a.src=sndUrl[k];SND[k]=a}}catch(e){sndUrl={}}}
 function playS(k,off){if(S.mute&&k!=='test')return;sndInit();const a=SND[k];if(!a)return synth(k,off);
  try{a.pause();a.currentTime=off||0;a.volume=vol();const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')synth(k,off)})}catch(e){synth(k,off)}}
-function hush(){for(const k in SND)try{SND[k].pause()}catch(e){}}
+// audífonos: mientras corre un tiempo, un tono grave inaudible mantiene abierto el Bluetooth y la pantalla no se apaga
+let KA=null,kaT=0,WL=null,wlOn=false;
+function kaOn(){clearTimeout(kaT);if(S.mute||KA)return;const c=acx();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.frequency.value=32;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.006,c.currentTime+.4);o.connect(g);g.connect(c.destination);o.start();KA={o,g}}catch(e){KA=null}}
+function kaOff(ms){clearTimeout(kaT);kaT=setTimeout(()=>{if(!KA)return;const k=KA;KA=null;try{k.g.gain.setTargetAtTime(0,AC.currentTime,.1);k.o.stop(AC.currentTime+.8)}catch(e){}setTimeout(()=>{if(!KA&&AC)try{AC.suspend()}catch(e){}},1200)},ms||0)}
+async function wlGet(){if(!wlOn||WL||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const w=await navigator.wakeLock.request('screen');if(!wlOn){w.release();return}WL=w;w.addEventListener('release',()=>{if(WL===w)WL=null})}catch(e){}}
+function awake(on){wlOn=on;if(on){kaOn();wlGet()}else{kaOff(4500);if(WL){try{WL.release()}catch(e){}WL=null}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wlOn){wlGet();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}});
+function hush(){kaOff();for(const k in SND)try{SND[k].pause()}catch(e){}}
 // respaldo
 function synth(k,off){const c=acx();if(!c||k==='wake')return;const t0=c.currentTime+.03,out=c.createGain(),cp=c.createDynamicsCompressor();out.gain.value=.55*vol();out.connect(cp);cp.connect(c.destination);
  const tone=(f,a,t,d)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
@@ -630,18 +637,18 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let sT=[];const sndClear=()=>{sT.forEach(clearTimeout);sT=[];['cnt','wake'].forEach(k=>{if(SND[k])try{SND[k].pause()}catch(e){}})};
 // el conteo suena en una sola pista; un instante antes se "despierta" el audífono para que no se coma los primeros tics
 function sndPlan(sec){sndClear();const at=(s,f)=>sT.push(setTimeout(f,Math.max(0,s)*1000));if(sec>7)at(sec-7.1,()=>playS('wake'));at(sec-5-LEAD,()=>{const r=(tEnd-Date.now())/1000;if(r>.4)playS('cnt',Math.max(0,5+LEAD-r))})}
-function tick(){const s=Math.max(0,Math.ceil((tEnd-Date.now())/1000));tc.textContent=fmt(s);if(s<=0){clearInterval(tid);tid=null;sndClear();tc.className='tclock end';buzz([200,100,200]);bell(3);setTimeout(()=>say(tKind==='hold'?'¡Suelta!':'¡A entrenar!'),1000)}}
+function tick(){const s=Math.max(0,Math.ceil((tEnd-Date.now())/1000));tc.textContent=fmt(s);if(s<=0){clearInterval(tid);tid=null;awake(cg.run);sndClear();tc.className='tclock end';buzz([200,100,200]);bell(3);setTimeout(()=>say(tKind==='hold'?'¡Suelta!':'¡A entrenar!'),1000)}}
 let curHold=0;
-let tKind='rest';function startT(sec,lbl,kind){tKind=kind||'rest';ac();clearInterval(tid);tEnd=Date.now()+sec*1000;tc.className='tclock run';document.querySelector('.tlbl').innerHTML=lbl;tick();tid=setInterval(tick,100);sndPlan(sec)}
+let tKind='rest';function startT(sec,lbl,kind){tKind=kind||'rest';ac();clearInterval(tid);tEnd=Date.now()+sec*1000;tc.className='tclock run';document.querySelector('.tlbl').innerHTML=lbl;tick();tid=setInterval(tick,100);sndPlan(sec);awake(true)}
 document.querySelectorAll('.tb.rs').forEach(b=>b.onclick=()=>startT(+b.dataset.s,'Descanso '+b.textContent+'<br>Respira y prepárate'));
 document.getElementById('thold').onclick=()=>startT(curHold,'Aguante isométrico<br>Los últimos 5 s deben costar','hold');
 (()=>{const b=document.getElementById('tsnd'),P=document.getElementById('spop'),on=document.getElementById('son'),r=document.getElementById('svol');
  const up=()=>{b.classList.toggle('off',!!S.mute);b.textContent=S.mute?'🔕':'🔔';on.textContent=S.mute?'🔕 Apagado':'🔔 Encendido';on.classList.toggle('off',!!S.mute);r.value=Math.round(vol()*100)};up();
- b.onclick=()=>{P.hidden=!P.hidden;up();sndInit()};on.onclick=()=>{S.mute=!S.mute;save();up();if(S.mute)hush();else bell(1)};
+ b.onclick=()=>{P.hidden=!P.hidden;up();sndInit()};on.onclick=()=>{S.mute=!S.mute;save();up();if(S.mute)hush();else{if(wlOn)kaOn();bell(1)}};
  r.oninput=()=>{S.vol=r.value/100;for(const k in SND)SND[k].volume=vol()};r.onchange=()=>{save();playS('test')};
- document.getElementById('stest').onclick=()=>playS('test');document.getElementById('sx').onclick=()=>{P.hidden=true}})();
+ document.getElementById('stest').onclick=()=>{const m=S.mute;S.mute=false;kaOn();S.mute=m;playS('test');if(!wlOn)kaOff(6000)};document.getElementById('sx').onclick=()=>{P.hidden=true}})();
 function setHold(sec){curHold=sec||0;const b=document.getElementById('thold');b.style.display=curHold?'':'none';b.textContent='▶ '+curHold+'s'}
-document.getElementById('tstop').onclick=()=>{clearInterval(tid);tid=null;sndClear();tc.textContent='1:00';tc.className='tclock'};
+document.getElementById('tstop').onclick=()=>{clearInterval(tid);tid=null;awake(cg.run);sndClear();tc.textContent='1:00';tc.className='tclock'};
 
 /* ================= CARDIO GUIADO ================= */
 const STEPS=[];for(let r=0;r<2;r++){STEPS.push({n:'Plancha (core)',s:60,m:0,r});STEPS.push({rest:1,s:30,nx:CARDIO[0]});
@@ -660,12 +667,12 @@ function cgDraw(){
  q('cgp').textContent=cg.run?'❚❚ Pausa':(cg.i||cg.left<STEPS[0].s?'▶ Seguir':'▶ Iniciar');
  const wi=done?99:STEPS.slice(0,cg.i+1).filter(x=>!x.rest).length-(st.rest?0:1);[...q('cgd').children].forEach((d,k)=>{d.className=k<wi?'ok':(k===wi&&!st.rest)?'on':''});
 }
-function cgTick(){cg.left=Math.max(0,(cg.end-Date.now())/1000);if(cg.left<1.6&&cg.wk!==cg.i&&cg.left>.3){cg.wk=cg.i;playS('wake')}if(cg.left<=0){cg.i++;buzz([300,120,300]);{const n=STEPS[cg.i];if(!n){bell(3,.3);say('¡Cardio completo!')}else if(n.rest){bell(1);say('Descanso')}else{bell(2,.3);say(n.n)}}if(cg.i>=STEPS.length){cg.run=false;clearInterval(cg.t)}else{cg.left=STEPS[cg.i].s;cg.end=Date.now()+cg.left*1000}}cgDraw()}
+function cgTick(){cg.left=Math.max(0,(cg.end-Date.now())/1000);if(cg.left<1.6&&cg.wk!==cg.i&&cg.left>.3){cg.wk=cg.i;playS('wake')}if(cg.left<=0){cg.i++;buzz([300,120,300]);{const n=STEPS[cg.i];if(!n){bell(3,.3);say('¡Cardio completo!')}else if(n.rest){bell(1);say('Descanso')}else{bell(2,.3);say(n.n)}}if(cg.i>=STEPS.length){cg.run=false;clearInterval(cg.t);awake(!!tid)}else{cg.left=STEPS[cg.i].s;cg.end=Date.now()+cg.left*1000}}cgDraw()}
 function bindCardio(){
  const p=document.getElementById('cgp');if(!p)return;
- p.onclick=()=>{if(cg.i>=STEPS.length)return;ac();cg.run=!cg.run;if(cg.run&&cg.i===0&&cg.left>=STEPS[0].s-1){bell(2,.3);say(STEPS[0].n)}clearInterval(cg.t);if(cg.run){cg.end=Date.now()+cg.left*1000;cg.t=setInterval(cgTick,250)}cgDraw()};
- document.getElementById('cgk').onclick=()=>{if(cg.i>=STEPS.length)return;cg.i++;cg.left=cg.i<STEPS.length?STEPS[cg.i].s:0;cg.end=Date.now()+cg.left*1000;if(cg.i>=STEPS.length){cg.run=false;clearInterval(cg.t)}cgDraw()};
- document.getElementById('cgr').onclick=()=>{clearInterval(cg.t);cg={i:0,left:STEPS[0].s,run:false,end:0,t:null};cgShown=-1;cgDraw()};
+ p.onclick=()=>{if(cg.i>=STEPS.length)return;ac();cg.run=!cg.run;awake(cg.run||!!tid);if(cg.run&&cg.i===0&&cg.left>=STEPS[0].s-1){bell(2,.3);say(STEPS[0].n)}clearInterval(cg.t);if(cg.run){cg.end=Date.now()+cg.left*1000;cg.t=setInterval(cgTick,250)}cgDraw()};
+ document.getElementById('cgk').onclick=()=>{if(cg.i>=STEPS.length)return;cg.i++;cg.left=cg.i<STEPS.length?STEPS[cg.i].s:0;cg.end=Date.now()+cg.left*1000;if(cg.i>=STEPS.length){cg.run=false;clearInterval(cg.t);awake(!!tid)}cgDraw()};
+ document.getElementById('cgr').onclick=()=>{clearInterval(cg.t);awake(!!tid);cg={i:0,left:STEPS[0].s,run:false,end:0,t:null};cgShown=-1;cgDraw()};
  cgDraw();
 }
 
